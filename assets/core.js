@@ -2,8 +2,9 @@
 (function(){
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}},keys(){try{return Object.keys(localStorage)}catch(e){return[]}}};
 const J=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v==null?d:v}catch(e){return d}};
-const profiles=()=>J("uzd-profiles",[]);
-const prof=()=>{const p=ls.get("uzd-prof")||"";return profiles().some(x=>x.id===p)?p:""};
+const SITE=window.SITE||{ns:"uzd",grade:"5",name:"5 klasė",tests:[]};const NS=SITE.ns;
+const profiles=()=>J(NS+"-profiles",[]);
+const prof=()=>{const p=ls.get(NS+"-prof")||"";return profiles().some(x=>x.id===p)?p:""};
 const profName=()=>{const p=prof();const x=profiles().find(y=>y.id===p);return x?x.n:(profiles().length?"Pirmas vaikas":"")};
 const px=()=>{const p=prof();return p?p+"-":""};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -16,23 +17,18 @@ const kind=t=>t.k||"ch";
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const frStr=a=>{const[w,n,d]=a;if(!n)return String(w);return(w?w+" ":"")+n+"/"+d};
 
-/* Kontroliniai (data, dalykas, kas tikrinama) */
-const TESTS=[
- {key:"hist5-iii-v2",href:"5-klase/istorija.html",t:"Istorija",topic:"Lietuvos karalystė ir Didžioji Kunigaikštystė",d:"2026-12-07",d2:"2026-12-08"},
- {key:"lt5-fonetika-v2",href:"5-klase/fonetika.html",t:"Lietuvių kalba",topic:"Fonetika: ilgieji ir trumpieji balsiai, i–y, u–ū, e ir ia, supanašėjimas ir susiliejimas, j, ie ir uo",d:"2026-12-09"},
- {key:"mat5-trupmenos",href:"5-klase/matematika.html",t:"Matematika",topic:"K-2.2: veiksmai su trupmenomis (II ciklo 4–7 skyreliai)",d:"2026-12-17"},
- {key:"en5-nicholas-v2",href:"5-klase/anglu.html",t:"Anglų kalba",topic:"Saint Nicholas: žodžiai, Past Simple, didžiosios raidės",d:null}
-];
+const TESTS=SITE.tests;
 const MON=["sausio","vasario","kovo","balandžio","gegužės","birželio","liepos","rugpjūčio","rugsėjo","spalio","lapkričio","gruodžio"];
 const WD=["sekmadienis","pirmadienis","antradienis","trečiadienis","ketvirtadienis","penktadienis","šeštadienis"];
 const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const daysTo=s=>Math.round((pd(s)-day0())/864e5);
 const dateLT=s=>{const d=pd(s);return`${MON[d.getMonth()]} ${d.getDate()} d., ${WD[d.getDay()]}`};
-const testDate=x=>!x.d?"Data dar nežinoma":x.d2?`${MON[pd(x.d).getMonth()]} ${pd(x.d).getDate()}–${pd(x.d2).getDate()} d.`:dateLT(x.d);
-const left=x=>{if(!x.d)return"";const n=daysTo(x.d2||x.d),m=daysTo(x.d);if(n<0)return"jau praėjo";if(m<=0)return"šiandien";if(m===1)return"rytoj!";return`liko ${m} d.`};
+const testDate=x=>x.check?"Pasitikrinimui":!x.d?"Data dar nežinoma":x.d2?`${MON[pd(x.d).getMonth()]} ${pd(x.d).getDate()}–${pd(x.d2).getDate()} d.`:dateLT(x.d);
+const left=x=>{if(!x.d)return x.check?"be datos":"";const n=daysTo(x.d2||x.d),m=daysTo(x.d);if(n<0)return"jau praėjo";if(m<=0)return"šiandien";if(m===1)return"rytoj!";return`liko ${m} d.`};
 
 /* Kontrolinio užduotys: po lygiai iš kiekvienos temos, visada tos pačios pagal varianto numerį */
+const KT_MIN=30;
 const TEST_K=["ch","tf","in","fr","match","order","sort","tap","line"];
 function pickTest(D,seed,n){n=n||20;const per=D.topics.map((t,ti)=>shuf(t.q.map((q,qi)=>[ti,qi]).filter(([,qi])=>TEST_K.includes(kind(t.q[qi]))),seed+"-"+ti).map(x=>x[0]));
   const out=[];let r=0;while(out.length<n&&per.some(p=>p.length>r)){per.forEach(p=>{if(out.length<n&&p[r])out.push(p[r])});r++}return out}
@@ -66,7 +62,7 @@ function qPrint(t,seed){const k=kind(t),L="ABCDEFGH";let q=fmt(esc(t.q||""));let
   const fig=t.fig?figHtml(t.fig):"";
   return`<div class="pqn">${q}</div>${fig}${b}`}
 function printSheet(D,seed,withAns){const items=pickTest(D,seed,20);const tasks=items.map(([ti,qi])=>D.topics[ti].q[qi]);
-  const head=`<div class="ph"><b>${esc(D.title)}</b><span>Variantas Nr. ${seed}</span></div><div class="pn">Vardas: ____________________ &nbsp; Data: ____________ &nbsp; Taškai: ____ iš ${tasks.length}</div><p class="pi">Atsakymus rašyk tik šiame lape. Pasirinkimą pažymėk ○ → ●. Laikas – apie 30 min.</p>`;
+  const head=`<div class="ph"><b>${esc(D.title)}</b><span>Variantas Nr. ${seed}</span></div><div class="pn">Vardas: ____________________ &nbsp; Data: ____________ &nbsp; Taškai: ____ iš ${tasks.length}</div><p class="pi">Atsakymus rašyk tik šiame lape. Pasirinkimą pažymėk ○ → ●. Laikas – ${KT_MIN} min.</p>`;
   const body=`<ol class="plist">${tasks.map((t,i)=>`<li>${qPrint(t,"kt"+seed+"-"+i)}</li>`).join("")}</ol>`;
   const ans=withAns?`<div class="pbreak"></div><div class="ph"><b>Atsakymai tėvams – ${esc(D.title)}</b><span>Variantas Nr. ${seed}</span></div><ol class="plist akey">${tasks.map((t,i)=>`<li>${fmt(esc(ansText(t,"kt"+seed+"-"+i)))}</li>`).join("")}</ol><p>Vertinimas: teisingų atsakymų dalis × 10, suapvalinta. Pvz., 17 iš 20 = 9 (8,5 → 9).</p>`:"";
   return`<div class="sheet">${head}${body}</div>${ans?`<div class="sheet">${ans}</div>`:""}`}
@@ -83,8 +79,43 @@ function figHtml(f){if(f.pie){const cols=["#3d6fd1","#e0a400","#d8572a"];return`
     (pts||[]).forEach(([v,l])=>{const x=x0+(x1-x0)*v/n;s+=`<circle cx="${x}" cy="30" r="5" fill="#d8572a"/><text x="${x}" y="14" font-size="13" font-weight="800" text-anchor="middle" fill="#d8572a">${esc(l)}</text>`});
     return`<div class="fig"><svg viewBox="0 0 ${W+16} 62" width="100%" style="max-width:${W+16}px" role="img" aria-label="Skaičių tiesė">${s}</svg></div>`}return""}
 
-const inapp=()=>/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|Snapchat|TikTok/i.test(navigator.userAgent||"");
-const inappBanner=()=>inapp()?`<div class="inapp"><b>Atidaryk naršyklėje.</b> Dabar puslapis atidarytas programėlės viduje (pvz., Messenger), ir pažanga gali išsitrinti. Spausk ⋯ arba ⋮ viršuje → „Atidaryti naršyklėje“.</div>`:"";
+const inapp=()=>/FBAN|FBAV|FB_IAB|FB4A|Orca-Android|MessengerForiOS|MessengerLite|Messenger|Instagram|Line\/|Snapchat|TikTok|Viber/i.test(navigator.userAgent||"");
+const inappBanner=()=>inapp()?`<div class="inapp"><b>Svarbu: atidaryk naršyklėje.</b> Dabar puslapis atidarytas programėlės (pvz., Messenger) viduje – čia išsaugota pažanga kartais ištrinama. Spausk ⋯ arba ⋮ viršuje ir pasirink „Atidaryti naršyklėje“ (Open in browser / Open in Safari / Open in Chrome).</div>`:"";
 
-window.UZD={ls,J,profiles,prof,profName,px,esc,fmt,plain,hash,shuf,kind,gcd,frStr,TESTS,MON,WD,daysTo,dateLT,testDate,left,pickTest,ansText,printSheet,printHTML,figHtml,inapp,inappBanner};
+/* Ataskaitos kodas QR kodui ir nuorodai: tik skaičiai, be vardų ir asmens duomenų */
+function reportCode(){const P=px();const parts=TESTS.map(x=>{const r=J(NS+"-sum-"+P+x.key,null);if(!r)return"";const kt=r.kt&&r.kt.length?r.kt[r.kt.length-1].g:"";
+  const weak=(r.topics||[]).map((t,i)=>[i,t.all-t.f,t.d]).filter(a=>a[2]&&a[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(a=>a[0]).join("");
+  return[r.done,r.n,r.first,r.now,kt,r.due||0,r.paper,r.paperN,weak].join(".")});
+  const d=new Date();return"1~"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"~"+parts.join("~")}
+function parseCode(c){const a=String(c||"").split("~");if(a[0]!=="1"||a.length<2)return null;const dt=a[1];
+  return{date:`${dt.slice(0,4)}-${dt.slice(4,6)}-${dt.slice(6,8)}`,subj:TESTS.map((x,i)=>{const v=(a[i+2]||"").split(".");if(v.length<8)return null;const n=v.map(z=>z===""?null:+z);
+    return{x,done:n[0],n:n[1],first:n[2],now:n[3],kt:n[4],due:n[5],paper:n[6],paperN:n[7],weak:(v[8]||"").split("").map(Number),g1:n[1]?Math.round(n[2]/n[1]*10):0,g2:n[1]?Math.round(n[3]/n[1]*10):0}})}}
+function qrSvg(text,cell){try{const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:cell||4,margin:3,scalable:true})}catch(e){return""}}
+function siteUrl(){return SITE.url||location.origin+"/"}
+
+/* Klaidų lapas: panašios užduotys toms, kuriose suklysta iš pirmo karto */
+function mistakesTasks(D,S){const out=[];D.topics.forEach((t,ti)=>t.q.forEach((q,qi)=>{if(S&&S.f&&S.f[t.id+"-"+qi]===false)out.push(q.alt&&TEST_K.includes(kind(q.alt))?q.alt:q)}));return out}
+function mistakesSheet(D,S,withAns,who){const tasks=mistakesTasks(D,S);if(!tasks.length)return"";
+  const head=`<div class="ph"><b>Klaidų lapas – ${esc(D.title)}</b><span>${new Date().toLocaleDateString("lt-LT")}</span></div><p class="pi">Čia – panašios užduotys toms, kuriose suklydai. Spręsk ant šio lapo. ${who?esc(who):""}</p>`;
+  const body=`<ol class="plist">${tasks.map((t,i)=>`<li>${qPrint(t,"kl-"+i)}</li>`).join("")}</ol>`;
+  const ans=withAns?`<div class="pbreak"></div><div class="ph"><b>Klaidų lapo atsakymai</b></div><ol class="plist akey">${tasks.map((t,i)=>`<li>${fmt(esc(ansText(t,"kl-"+i)))}</li>`).join("")}</ol>`:"";
+  return`<div class="sheet">${head}${body}</div>${ans?`<div class="sheet">${ans}</div>`:""}`}
+
+/* Pažangos perkėlimas failu */
+function exportData(){const o={};ls.keys().filter(k=>k.startsWith(NS+"-")&&!/-(pin|tev|pinrec|pinlog)$/.test(k)).forEach(k=>o[k]=ls.get(k));return JSON.stringify({site:NS,v:1,date:new Date().toISOString(),data:o})}
+function importData(txt){const j=JSON.parse(txt);if(!j||j.site!==NS||!j.data)throw new Error("bad");Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith(NS+"-"))ls.set(k,v)});return Object.keys(j.data).length}
+
+/* Atsisiunčiami dokumentai: atmintinė, užduočių lapas, kontrolinis, atsakymai */
+function docHead(D,sub){return`<div class="ph"><b>${esc(D.title)}</b><span>${esc(sub)}</span></div>`}
+function docAtmintine(D){return`<div class="sheet doc">${docHead(D,"Atmintinė")}${D.memo.map(m=>`<section class="dm"><h3>${fmt(esc(m.h))}</h3>${m.tb?`<table class="pt grid">${m.tb.map((r,ri)=>`<tr>${r.map(c=>ri===0&&m.th?`<th>${fmt(c)}</th>`:`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</table>`:""}${m.li?`<ul>${m.li.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`:""}${m.fig?figHtml(m.fig):""}</section>`).join("")}</div>`}
+function docUzduotys(D){let n=0;return`<div class="sheet doc">${docHead(D,"Užduočių lapas")}<div class="pn">Vardas: ____________________ &nbsp; Data: ____________</div>${D.topics.map(t=>`<h3>${esc(t.n)}</h3><ol class="plist" start="${n+1}">${t.q.map((q,i)=>{n++;return`<li>${qPrint(q,"ws-"+t.id+"-"+i)}</li>`}).join("")}</ol>`).join("")}
+  ${D.paper&&D.paper.length?`<h3>Užduotys ant atskiro lapo</h3><ol class="plist">${D.paper.map(x=>`<li><b>${fmt(esc(x.t))}.</b> ${fmt(x.d)}</li>`).join("")}</ol>`:""}</div>`}
+function docKontrolinis(D,seed){return printSheet(D,seed,false)}
+function docAtsakymai(D,seed,paperAns){let n=0;const items=pickTest(D,seed,20);
+  return`<div class="sheet doc">${docHead(D,"Atsakymai tėvams")}<h3>Užduočių lapas</h3>${D.topics.map(t=>`<h4>${esc(t.n)}</h4><ol class="plist akey" start="${n+1}">${t.q.map((q,i)=>{n++;return`<li>${fmt(esc(ansText(q,"ws-"+t.id+"-"+i)))}</li>`}).join("")}</ol>`).join("")}
+  <h3>Kontrolinis, variantas Nr. ${seed}</h3><ol class="plist akey">${items.map(([ti,qi],i)=>`<li>${fmt(esc(ansText(D.topics[ti].q[qi],"kt"+seed+"-"+i)))}</li>`).join("")}</ol>
+  ${paperAns&&paperAns.length?`<h3>Užduotys ant atskiro lapo</h3>${paperAns.map((a,i)=>`<h4>${i+1}. ${fmt(esc(a[0]))}</h4>${fmt(a[1])}`).join("")}`:""}
+  <p>Vertinimas: teisingų atsakymų dalis × 10, suapvalinta.</p></div>`}
+
+window.UZD={docAtmintine,docUzduotys,docKontrolinis,docAtsakymai,qPrint,SITE,NS,KT_MIN,reportCode,parseCode,qrSvg,siteUrl,mistakesTasks,mistakesSheet,exportData,importData,ls,J,profiles,prof,profName,px,esc,fmt,plain,hash,shuf,kind,gcd,frStr,TESTS,MON,WD,daysTo,dateLT,testDate,left,pickTest,ansText,printSheet,printHTML,figHtml,inapp,inappBanner};
 })();
