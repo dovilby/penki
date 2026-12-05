@@ -8,7 +8,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="theme-color" content="{color}">
 <meta name="format-detection" content="telephone=no">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css">
+<link rel="stylesheet" href="../assets/engine.css?v=5">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -18,10 +18,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/core.js?v=4"></script>
+<script src="../assets/site.js?v=5"></script>
+<script src="../assets/qrcode.js"></script>
+<script src="../assets/core.js?v=5"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=4"></script>
+<script src="../assets/engine.js?v=5"></script>
 </body>
 </html>
 """
@@ -88,7 +90,9 @@ def write(path, subj):
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
     os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
     name=os.path.basename(path).replace(".html","")
-    json.dump({"title":subj["title"],"answers":answers}, open("/home/claude/build/out_5-klase/"+name+".answers.json", "w", encoding="utf-8"), ensure_ascii=False)
+    folder=os.path.basename(os.path.dirname(path)); os.makedirs("/home/claude/build/out_"+folder,exist_ok=True)
+    subj["dl"]=name
+    json.dump({"title":subj["title"],"answers":answers}, open("/home/claude/build/out_"+folder+"/"+name+".answers.json", "w", encoding="utf-8"), ensure_ascii=False)
     js='(window.SUBJS=window.SUBJS||{})['+json.dumps(subj["key"])+']='+json.dumps(subj, ensure_ascii=False)+';\n'
     open(os.path.dirname(path)+"/data/"+name+".js","w",encoding="utf-8").write(js)
     ats='(window.ATS=window.ATS||{})['+json.dumps(subj["key"])+']='+json.dumps(answers, ensure_ascii=False)+';\n'
