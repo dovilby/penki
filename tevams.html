@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="lt" data-grade="5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6fd0">
+<meta name="robots" content="noindex">
+<title>Tėvams – 5 klasė</title>
+<link rel="stylesheet" href="assets/engine.css?v=4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon-32.png">
+<style>
+main{max-width:920px;margin:0 auto;padding:12px max(5vw,16px) 40px}
+.pin{max-width:420px;margin:20px auto;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.pin input,.vin{min-height:48px;border:2px solid var(--line);border-radius:10px;padding:6px 12px;font:800 22px Nunito,system-ui,sans-serif;letter-spacing:6px;width:150px;background:var(--card);color:var(--ink)}
+.vin{font-size:18px;letter-spacing:2px;width:110px}
+.sec{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.sec h2{margin-top:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.tabs button{min-height:42px;border:2px solid var(--line);border-radius:99px;background:var(--card);font:800 15px Nunito,system-ui,sans-serif;padding:4px 14px;color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--hd);color:#fff;border-color:var(--hd)}
+.prt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.prt b{flex:1 1 100%}
+.ansd{border-top:1px solid var(--line);padding:6px 0}
+.ansd summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.ansd h4{margin:10px 0 2px}
+</style>
+</head>
+<body>
+<header class="top"><a href="./">← Visi dalykai</a><h1>Tėvams</h1><p>Ataskaitos, spausdinami kontroliniai ir atsakymai</p></header>
+<main id="app"></main>
+<script src="assets/core.js?v=4"></script>
+<script src="5-klase/data/istorija.js"></script>
+<script src="5-klase/data/fonetika.js"></script>
+<script src="5-klase/data/matematika.js"></script>
+<script src="5-klase/data/anglu.js"></script>
+<script src="5-klase/data/istorija-ats.js"></script>
+<script src="5-klase/data/fonetika-ats.js"></script>
+<script src="5-klase/data/matematika-ats.js"></script>
+<script src="5-klase/data/anglu-ats.js"></script>
+<script>
+{
+const U=UZD,{ls,esc,fmt}=U,app=document.getElementById("app");
+const H=s=>{let h=5381;for(const c of "uzd"+s)h=(h*33+c.charCodeAt(0))>>>0;return String(h)};
+let open=false;try{open=sessionStorage.getItem("uzd-tev")==="1"}catch(e){}
+let who=U.prof();
+function gate(){const has=!!ls.get("uzd-pin");
+  app.innerHTML=`<div class="pin"><h2>${has?"Įveskite tėvų PIN":"Sukurkite tėvų PIN"}</h2><p>${has?"Šis puslapis skirtas tėvams: čia yra atsakymai.":"Čia yra atsakymai, todėl puslapį apsaugokite 4 skaitmenų PIN kodu. Jis saugomas tik šiame įrenginyje (niekur nesiunčiamas). Pamiršus – žr. apačioje."}</p>
+  <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"> <button class="btn" id="go">${has?"Atrakinti":"Išsaugoti"}</button><p class="hint" id="ph" hidden></p>
+  ${has?`<details class="ans"><summary>Pamiršote PIN?</summary><p>PIN galima ištrinti išvalius šios svetainės duomenis naršyklės nustatymuose. Dėmesio: kartu išsitrins ir vaiko pažanga šiame įrenginyje.</p></details>`:""}</div>`;
+  const go=()=>{const v=document.getElementById("pin").value.trim();const h=document.getElementById("ph");if(!/^\d{4}$/.test(v)){h.textContent="Įveskite 4 skaitmenis.";h.hidden=false;return}
+    if(!has){ls.set("uzd-pin",H(v))}else if(ls.get("uzd-pin")!==H(v)){h.textContent="Neteisingas PIN.";h.hidden=false;return}
+    try{sessionStorage.setItem("uzd-tev","1")}catch(e){}open=true;main()};
+  document.getElementById("go").onclick=go;document.getElementById("pin").onkeydown=e=>{if(e.key==="Enter")go()}}
+const pref=id=>id?id+"-":"";
+function rep(id){const rows=U.TESTS.map(x=>({x,r:U.J("uzd-sum-"+pref(id)+x.key,null)}));
+  const txt=`Ataskaita (${new Date().toLocaleDateString("lt-LT")})${id!==""||U.profiles().length?" – "+(U.profiles().find(p=>p.id===id)||{n:""}).n:""}\n\n`+rows.filter(o=>o.r&&o.r.done).map(({x,r})=>`${r.title}\nKontrolinis: ${U.testDate(x)}\nAtlikta ${r.done} iš ${r.n}. Įvertinimas ${r.g1}/10${r.done<r.n?" (preliminarus)":""}, po taisymo ${r.g2}/10.`+(r.kt&&r.kt.length?` Bandomasis kontrolinis: ${r.kt.map(h=>h.g+"/10").join(", ")}.`:"")+` Ant lapo: ${r.paper}/${r.paperN}.`+(r.advice&&r.advice.length?`\nPakartoti: ${r.advice.join(", ")}`:"")).join("\n\n");
+  return{rows,txt}}
+function main(){if(!open)return gate();const P=U.profiles();const ids=P.length?P.map(p=>p.id):[""];if(!ids.includes(who))who=ids[0];
+  const {rows,txt}=rep(who);
+  app.innerHTML=`
+  <section class="sec"><h2>Ataskaita</h2>
+   ${P.length>1?`<div class="tabs">${P.map(p=>`<button data-who="${esc(p.id)}" aria-pressed="${p.id===who}">${esc(p.n)}</button>`).join("")}</div>`:""}
+   <div class="scroll"><table class="rt"><tr><th>Dalykas</th><th>Atlikta</th><th>Įvert.</th><th>Po taisymo</th><th>Bandom.</th><th>Kartoti</th></tr>
+   ${rows.map(({x,r})=>`<tr><td><a href="${x.href}">${esc(x.t)}</a><br><small>${x.d?esc(U.left(x)):""}</small></td><td>${r?r.done+"/"+r.n:"0"}</td><td><b>${r&&r.done?r.g1+"/10":"–"}</b></td><td>${r&&r.done?r.g2+"/10":"–"}</td><td>${r&&r.kt&&r.kt.length?r.kt[r.kt.length-1].g+"/10":"–"}</td><td>${r&&r.due?r.due:"–"}</td></tr>`).join("")}</table></div>
+   ${rows.some(o=>o.r&&o.r.advice&&o.r.advice.length)?`<p><b>Silpniausios temos:</b> ${rows.filter(o=>o.r&&o.r.advice&&o.r.advice.length).map(o=>esc(o.x.t)+": "+esc(o.r.advice.slice(0,2).join(", "))).join("; ")}</p>`:""}
+   <p class="tip">Įvertinimas skaičiuojamas pagal atsakymus iš pirmo karto (dalis × 10). Duomenys imami tik iš šio įrenginio.</p>
+   <div class="share"><button class="btn" id="sh">Siųsti</button><button class="btn ghost" id="cp">Kopijuoti</button></div><p class="hint" id="rh" hidden></p></section>
+
+  <section class="sec"><h2>Spausdinami kontroliniai</h2>
+   <p>Kiekvieną kartą sukuriamas naujas variantas iš 20 klausimų. Vaikui spausdinkite be atsakymų, sau – su atsakymų lapu. Jei vaikas kontrolinį atsispausdino pats, atsakymus rasite pagal <b>varianto numerį</b> lapo viršuje.</p>
+   ${U.TESTS.map(x=>{const D=SUBJS[x.key];return D?`<div class="prt"><b>${esc(D.title)}</b><button class="btn sm" data-pr="${x.key}" data-a="0">Kontrolinis vaikui</button><button class="btn ghost sm" data-pr="${x.key}" data-a="1">Kontrolinis + atsakymai</button><span>Varianto Nr.: <input class="vin" inputmode="numeric" maxlength="4" data-v="${x.key}" aria-label="Varianto numeris"></span><button class="btn ghost sm" data-va="${x.key}">Atsakymai pagal Nr.</button></div>`:""}).join("")}
+  </section>
+
+  <section class="sec"><h2>Užduočių „Ant lapo“ atsakymai</h2>
+   ${U.TESTS.map(x=>{const D=SUBJS[x.key],A=(window.ATS||{})[x.key];return D&&A?`<details class="ansd"><summary>${esc(D.title)}</summary>${A.map((a,i)=>`<h4>Ant lapo ${i+1}. ${fmt(esc(a[0]))}</h4>${fmt(a[1])}`).join("")}</details>`:""}).join("")}
+  </section>
+
+  <section class="sec"><h2>Duomenys ir saugumas</h2>
+   <p>Visa pažanga, užrašai ir vardai saugomi tik šio įrenginio naršyklėje. Svetainė neturi paskyrų ir nieko nesiunčia. Plačiau – <a href="privatumas.html">privatumo politikoje</a>.</p>
+   <div class="row"><button class="btn ghost" id="lock">Užrakinti</button><button class="btn ghost" id="newpin">Pakeisti PIN</button><button class="btn ghost" id="wipe">Ištrinti visą pažangą šiame įrenginyje</button></div><p class="hint" id="dh" hidden></p>
+  </section>`;
+  app.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{who=b.dataset.who;main()});
+  const msg=(id,m)=>{const h=document.getElementById(id);h.textContent=m;h.hidden=false};
+  const copy=async()=>{try{await navigator.clipboard.writeText(txt);msg("rh","Nukopijuota.")}catch(e){msg("rh","Nepavyko nukopijuoti.")}};
+  document.getElementById("sh").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"5 klasės ataskaita",text:txt})}catch(e){}}else copy()};
+  document.getElementById("cp").onclick=copy;
+  app.querySelectorAll("[data-pr]").forEach(b=>b.onclick=()=>{const seed=1000+Math.floor(Math.random()*9000);U.printHTML(U.printSheet(SUBJS[b.dataset.pr],seed,b.dataset.a==="1"))});
+  app.querySelectorAll("[data-va]").forEach(b=>b.onclick=()=>{const v=app.querySelector(`[data-v="${b.dataset.va}"]`).value.trim();if(!/^\d{4}$/.test(v)){app.querySelector(`[data-v="${b.dataset.va}"]`).focus();return}
+    const html=U.printSheet(SUBJS[b.dataset.va],+v,true);const i=html.indexOf('<div class="sheet"><div class="pbreak">');U.printHTML(i>0?html.slice(i):html)});
+  document.getElementById("lock").onclick=()=>{try{sessionStorage.removeItem("uzd-tev")}catch(e){}open=false;gate()};
+  document.getElementById("newpin").onclick=()=>{ls.del("uzd-pin");try{sessionStorage.removeItem("uzd-tev")}catch(e){}open=false;gate()};
+  document.getElementById("wipe").onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tikrai? Pažanga, užrašai ir vardai bus ištrinti. Spausk dar kartą.";return}
+    ls.keys().filter(k=>k.startsWith("uzd-")&&k!=="uzd-pin").forEach(k=>ls.del(k));b.textContent="Ištrinta";msg("dh","Visa pažanga šiame įrenginyje ištrinta.")};
+}
+main();
+}
+</script>
+</body>
+</html>
