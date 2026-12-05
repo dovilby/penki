@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anglų kalba – Šv. Mikalojus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: draugiškas mokytojas, aiškus ir linksmas, be triukšmo
+   IDEA: pratybų sąsiuvinis – geltoni vadovėlio laukai, užduotys su tuščiais langeliais
+   PICTURE: pati treniruoklė – temų žemėlapis su pažanga, tada užduotys
+   COLOUR and TYPE: vadovėlio geltona, rašalo ruda, rožinis akcentas; Nunito + Caveat užrašams
+   LAYOUT: geltona juosta viršuje, temų lustai, viena kolona užduočių telefone */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1a1712);--card:light-dark(#ffffff,#26221a);--ink:light-dark(#2a2116,#f4ead6);--mute:light-dark(#6f604a,#bfae8f);--sun:light-dark(#f4c24d,#c9971f);--sunl:light-dark(#fdeebf,#3a3020);--acc:light-dark(#c93556,#ff7a95);--ok:light-dark(#1f7a4a,#5fd194);--okl:light-dark(#e2f5e9,#173326);--badl:light-dark(#fde4ea,#3b1c24);--line:light-dark(#ecdfc3,#3d3527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hand{font-family:Caveat,cursive;color:var(--acc);font-size:24px;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:#2a2116;padding:22px max(5vw,16px) 18px}
+.top h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:900;text-wrap:balance}
+.top p{margin:6px 0 0;font-weight:600}
+.meter{margin-top:14px;max-width:560px;background:#fff7dd;border-radius:99px;height:14px;overflow:hidden;border:2px solid #2a2116}
+.meter i{display:block;height:100%;background:#c93556;width:0;transition:width .5s}
+.top small{display:block;margin-top:6px;font-weight:700}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:2px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px;border:2px solid var(--line);min-height:40px}
+.nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header class="top">
+  <a href="./" style="color:#2a2116;font-weight:800;text-decoration:none;display:inline-block;margin-bottom:6px">← 5 klasės užduotys</a>
+  <h1>The Story of Saint Nicholas</h1>
+  <p>Anglų kalba: žodžiai, Past Simple, didžiosios raidės</p>
+  <div class="meter" aria-hidden="true"><i id="gm"></i></div>
+  <small id="gt">Atlikta 0 užduočių</small>
+</header>
+<nav class="nav" id="nav"></nav>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h2{font-size:32px;line-height:1.1;margin:4px 0 10px;font-weight:900;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.tc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;transition:transform .15s}
+.tc:hover{transform:translateY(-2px);border-color:var(--sun)}
+.tc b{display:block;font-size:18px;line-height:1.2;font-weight:900}
+.tc span{color:var(--mute);font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--sunl);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.stars{color:var(--sun);font-size:20px;letter-spacing:2px;margin-top:6px}.stars s{text-decoration:none;color:var(--line)}
+.plan{background:var(--sunl);border-radius:18px;padding:16px 18px;margin:0 0 18px}
+.plan ol{margin:6px 0 0;padding-left:22px}
+.rule{background:var(--sunl);border-radius:18px;padding:4px 18px 10px;margin:0 0 18px}
+.rule summary{font-weight:900;cursor:pointer;padding:10px 0;min-height:44px}
+.rule ul{margin:0;padding-left:20px}.rule li{margin:4px 0}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--acc)}
+.qn{font-size:13px;color:var(--mute);font-weight:800}
+.qs{font-size:19px;font-weight:700;margin:2px 0 10px}
+.gap{display:inline-block;min-width:1.6em;text-align:center;border-bottom:3px solid var(--acc);color:var(--acc);font-weight:900;padding:0 2px}
+.gap.g-ok{color:var(--ok);border-color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;min-width:56px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--sun)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{background:var(--okl);border-color:var(--ok);opacity:1}
+.opt.wrong{background:var(--badl);border-color:var(--acc);opacity:1}
+.fb{margin:10px 0 0;font-size:15px}.fb b{color:var(--ok)}.q.bad .fb b{color:var(--acc)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;padding:16px;border-radius:18px;background:var(--sunl)}
+.foot strong{font-size:22px;flex:1 1 200px}
+.btn{min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.dict{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px;font-size:19px;line-height:1.8;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
+.dict mark{background:var(--sunl);color:var(--ink);border-radius:4px;padding:0 2px;font-weight:800}
+.dict.plain mark{background:none;font-weight:inherit;padding:0}
+.tips{columns:2 260px;padding-left:20px}.tips li{break-inside:avoid;margin:3px 0}
+</style>
+<main id="app"></main>
+
+<script>
+{
+const T=[
+{id:"zodziai",n:"Žodžiai iš teksto",
+r:["Žodžiai iš paraštės: <b>shore</b> – krantas, <b>glow</b> – spindėti, <b>poor</b> – neturtingas, <b>church</b> – bažnyčia, <b>bishop</b> – vyskupas, <b>lead</b> – vesti, <b>applause</b> – plojimai, <b>serve</b> – tarnauti, <b>through</b> – per, <b>clouds</b> – debesys.","Pasitikrink: uždenk lietuviškus žodžius ir pabandyk prisiminti."],
+q:[
+{q:"Ką reiškia žodis shore? (He lived by the shore of the sea.)",o:["krantas","debesys","bažnyčia","langas"],a:"krantas",w:"Shore yra krantas. By the shore of the sea reiškia jūros krante."},
+{q:"Ką reiškia žodis bishop?",o:["karalius","vyskupas","mokytojas","jūreivis"],a:"vyskupas",w:"Bishop yra vyskupas. Žmonės paprašė Mikalojaus tapti jų vyskupu."},
+{q:"…and see their faces glow. Ką reiškia glow?",o:["verkti","slėptis","spindėti","miegoti"],a:"spindėti",w:"Glow reiškia spindėti. Vaikų veidai spindėjo iš džiaugsmo."},
+{q:"Come again through the clouds. Ką reiškia through?",o:["po","virš","per","šalia"],a:"per",w:"Through reiškia per. Through the clouds – per debesis."},
+{q:"Ką reiškia žodis clouds?",o:["debesys","žvaigždės","medžiai","bangos"],a:"debesys",w:"Clouds – debesys."},
+{q:"Ką reiškia žodis poor?",o:["turtingas","neturtingas","linksmas","aukštas"],a:"neturtingas",w:"Poor – neturtingas, vargšas."},
+{q:"Ką reiškia žodis church?",o:["pilis","mokykla","bažnyčia","parduotuvė"],a:"bažnyčia",w:"Church – bažnyčia."},
+{q:"Ką reiškia žodis applause?",o:["plojimai","dovanos","dainos","šūksniai"],a:"plojimai",w:"Applause – plojimai."}]},
+{id:"past",n:"Būtasis laikas (Past Simple)",
+r:["Taisyklingi veiksmažodžiai gauna <b>-ed</b> arba <b>-d</b>: live – lived, watch – watched, love – loved, die – died, welcome – welcomed.","Kai žodis baigiasi priebalsiu + y, y virsta i: carry – <b>carried</b>.","Netaisyklingus reikia mokėti mintinai: go – <b>went</b>, come – <b>came</b>, stand – <b>stood</b>, say – <b>said</b>.","Long ago, one day, yesterday – ženklai, kad reikia būtojo laiko."],
+q:[
+{q:"Nicholas ___ to church one day. (go)",o:["goed","went","gone","goes"],a:"went",w:"go – went – gone. Past Simple forma yra went."},
+{q:"All the people ___. (stand)",o:["standed","stand","stood","stud"],a:"stood",w:"stand – stood. Prie netaisyklingų veiksmažodžių -ed nepridedame."},
+{q:"Nicholas ___ with gold three nights. (come)",o:["comed","comes","come","came"],a:"came",w:"come – came – come. Past Simple forma yra came."},
+{q:"Long ago, Nicholas ___ surprising others with gifts. (love)",o:["love","loved","loving","lovs"],a:"loved",w:"Love taisyklingas, todėl pridedame -d: loved."},
+{q:"Kuris žodis NĖRA Past Simple forma?",o:["lived","watched","carry","died"],a:"carry",w:"Carry yra esamasis laikas. Past Simple – carried."},
+{q:"The people ___: “Will you be our bishop?” (say)",o:["sayed","said","says","saied"],a:"said",w:"say – said. Netaisyklingas veiksmažodis."},
+{q:"He ___ by the shore of the sea. (live)",o:["lived","lives","liveed","living"],a:"lived",w:"Live baigiasi e, todėl pridedame tik -d: lived."},
+{q:"Kokia žodžio carry Past Simple forma?",o:["carryed","carried","carred","carries"],a:"carried",w:"Priebalsis + y: y virsta i ir pridedame -ed – carried."},
+{q:"Kuris veiksmažodis netaisyklingas?",o:["watch","welcome","go","live"],a:"go",w:"go – went. Kiti gauna -ed/-d: watched, welcomed, lived."}]},
+{id:"tekstas",n:"Didžiosios raidės ir tekstas",
+r:["Didžiąja raide rašome vardus (<b>Nicholas</b>), švenčių pavadinimus (<b>Christmas, Easter</b>), dienas ir mėnesius (<b>Monday, December</b>), žodį <b>God</b> ir žodį <b>I</b>.","Teisinga forma – <b>Santa Claus</b> (ne „Santa Clause“)."],
+q:[
+{q:"Kuris sakinys parašytas teisingai?",o:["Nicholas comes every christmas.","nicholas comes every Christmas.","Nicholas comes every Christmas.","Nicholas comes every CHRISTMAS."],a:"Nicholas comes every Christmas.",w:"Didžiąja raide – vardai (Nicholas) ir šventės (Christmas)."},
+{q:"Kuris žodis rašomas didžiąja raide?",o:["god","church","window","gold"],a:"god",w:"Žodis God (Dievas) anglų kalboje rašomas didžiąja raide."},
+{q:"Kaip teisingai parašyti?",o:["Santa Clause","Santa Claus","santa claus","Santa clause"],a:"Santa Claus",w:"Teisingai – Santa Claus, abu žodžiai didžiąja raide."},
+{q:"Kuris sakinys parašytas teisingai?",o:["We go to school on monday.","We go to school on Monday.","we go to school on Monday.","We go to School on monday."],a:"We go to school on Monday.",w:"Savaitės dienos rašomos didžiąja raide: Monday."},
+{q:"Why did Nicholas come to the father's window?",o:["To bring gold and keep the daughters free","To buy the house","To ask for food","To sing a song"],a:"To bring gold and keep the daughters free",w:"Tėvas buvo labai neturtingas. Mikalojus atnešė aukso, kad dukros liktų laisvos."},
+{q:"What did the people ask Nicholas in church?",o:["To give them gifts","To be their bishop","To build a ship","To go away"],a:"To be their bishop",w:"Žmonės paprašė Mikalojų tapti jų vyskupu: Will you today our bishop be?"}]}
+];
+const L=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let S=L("ang-s")||{};
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const score=(list,ans)=>{let d=0,k=0;list.forEach((it,i)=>{if(ans[i]!=null){d++;if(ans[i]===it.a)k++}});return{d,k,n:list.length}};
+const stars=p=>{const n=p>=.9?3:p>=.7?2:p>=.5?1:0;return"★".repeat(n)+"<s>"+"★".repeat(3-n)+"</s>"};
+const mixList=()=>(S.mix?.l||[]).map(([t,i])=>T[t].q[i]);
+function newMix(){const all=[];T.forEach((t,ti)=>t.q.forEach((_,i)=>all.push([ti,i])));for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}S.mix={l:all.slice(0,15),a:{}};L("ang-s",S)}
+const views=[["pradzia","Pradžia"],...T.map((t,i)=>[t.id,(i+1)+". "+t.n.split(".")[0]]),["mix","Mišrus testas"]];
+function q(it,i,key){const ch=(key==="mix"?S.mix.a:S[key]||{})[i],done=ch!=null,ok=ch===it.a;
+const shown=it.a==="nieko"?"∅":it.a;
+const p=it.s?esc(it.s).replace("_",`<span class="gap ${done&&ok?"g-ok":""}">${done?esc(shown):"?"}</span>`):esc(it.q);
+return`<div class="q ${done?(ok?"ok":"bad"):""}"><div class="qn">${i+1} užduotis</div><div class="qs">${p}</div><div class="opts">${it.o.map(o=>`<button class="opt ${done&&o===it.a?"right":""} ${done&&o===ch&&!ok?"wrong":""}" data-k="${key}" data-i="${i}" data-v="${esc(o)}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}</div>${done?`<p class="fb"><b>${ok?"Teisingai!":"Ne visai. Teisingai: "+esc(it.a==="nieko"?"nieko nerašome":it.a)+"."}</b> ${esc(it.w)}</p>`:""}</div>`}
+function home(){return`<h2>Ką kartojame?</h2>
+<div class="plan"><span class="hand">Kaip mokytis</span><ol><li>Pirmiausia perskaityk taisyklę.</li><li>Išspręsk visas tris temas.</li><li>Pabaigoje – mišrus testas.</li></ol></div>
+<div class="grid">${T.map((t,i)=>{const s=score(t.q,S[t.id]||{});return`<a class="tc" href="#${t.id}"><b>${i+1}. ${esc(t.n)}</b><span>${s.d} iš ${s.n} atlikta</span><div class="bar"><i style="width:${s.d/s.n*100}%"></i></div><div class="stars">${stars(s.d?s.k/s.n:0)}</div></a>`}).join("")}
+<a class="tc" href="#mix"><b>Mišrus testas</b><span>15 atsitiktinių klausimų iš visų temų</span></a></div>`}
+function topic(ti){const t=T[ti],s=score(t.q,S[t.id]||{}),nx=views[ti+2];
+return`<h2>${ti+1}. ${esc(t.n)}</h2><details class="rule" open><summary>Taisyklė trumpai</summary><ul>${t.r.map(x=>`<li>${x}</li>`).join("")}</ul></details>
+${t.q.map((it,i)=>q(it,i,t.id)).join("")}
+<div class="foot"><strong>${s.k} iš ${s.n} teisingai <span class="stars">${stars(s.d===s.n?s.k/s.n:0)}</span></strong><button class="btn ghost" data-reset="${t.id}">Iš naujo</button><a class="btn" href="#${nx[0]}">Toliau →</a></div>`}
+function mix(){if(!S.mix)newMix();const l=mixList(),s=score(l,S.mix.a);
+return`<h2>Mišrus testas</h2><p>15 klausimų iš visų temų. Pabaigęs gauk naujų.</p>${l.map((it,i)=>q(it,i,"mix")).join("")}
+<div class="foot"><strong>${s.k} iš ${s.n} teisingai <span class="stars">${stars(s.d===s.n?s.k/s.n:0)}</span></strong><button class="btn" data-newmix>Naujos užduotys</button></div>`}
+const D=`[Gruodžio] rytą [kieme] pasirodė pirmasis [sniegas]. Brolis su sese [džiaugsmingai] [išbėgo] į lauką. Tėtis [iššlavė] takelį, o vaikai [lipdė] sniego senį. [Jie] ilgai [ieškojo] jam tinkamos nosies. [Šuo] Margis linksmai [lojo] ir šokinėjo aplink. Iš [kaimynų] kamino kilo [pilki] [dūmai]. [Vėliau] vaikai [čiuožinėjo] ant [užšalusio] [tvenkinio]. Šaltis gnaibė [skruostus], bet niekas nenorėjo eiti namo. Tą dieną niekas neturėjo [jokių] [rūpesčių]. Vakare mama [išvirė] karštos arbatos ir padavė [uogienės]. Visi sutarė, kad tai buvo [geriausia] žiemos diena.`;
+const tips=["gruodžio – d virsta dž (gruodis)","džiaugsmingai – iau šaknyje; g prieš s (džiaugiasi)","iššlavė, užšalusio – priešdėliai iš-, už- nekinta","lipdė – p (lipo)","jie – išimtis su j; ieškojo – be j","šuo, skruostus, uogienės – dvibalsis uo","kaimynų – y kirčiuotas; pilki, tvenkinio – mišrieji dvigarsiai","dūmai – ilgas ū","vėliau, čiuožinėjo – minkštumo ženklas i","rūpesčių – s (rūpestis)","geriausia – priesaga -iaus-","jokių, lojo – j"];
+function dict(){return`<h2>Diktantas</h2><p>Tėvai skaito lėtai, sakinį po sakinio. Penktokas rašo į sąsiuvinį, paskui pasitikrina čia.</p>
+<p><button class="btn ghost" data-marks>Rodyti / slėpti sunkias vietas</button></p>
+<div class="dict ${S.marks?"":"plain"}" id="dt">${esc(D).replace(/\[([^\]]+)\]/g,"<mark>$1</mark>")}</div>
+<h3>Ką tikrina sunkios vietos</h3><ul class="tips">${tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`}
+function render(){let h=location.hash.slice(1);if(!views.some(v=>v[0]===h))h="pradzia";
+nav.innerHTML=views.map(([id,l])=>`<a href="#${id}" ${id===h?'aria-current="page"':""}>${esc(l)}</a>`).join("");
+const ti=T.findIndex(t=>t.id===h);app.innerHTML=h==="pradzia"?home():h==="mix"?mix():h==="diktantas"?dict():topic(ti);
+let d=0,n=0;T.forEach(t=>{const s=score(t.q,S[t.id]||{});d+=s.d;n+=s.n});
+document.getElementById("gm").style.width=d/n*100+"%";document.getElementById("gt").textContent=`Atlikta ${d} iš ${n} užduočių`;
+nav.querySelector("[aria-current]")?.scrollIntoView({inline:"center",block:"nearest"})}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.k){const k=b.dataset.k,i=+b.dataset.i,y=scrollY;if(k==="mix")S.mix.a[i]=b.dataset.v;else(S[k]=S[k]||{})[i]=b.dataset.v;L("ang-s",S);render();scrollTo(0,y)}
+else if(b.dataset.reset){delete S[b.dataset.reset];L("ang-s",S);render();scrollTo(0,0)}
+else if("newmix"in b.dataset){newMix();render();scrollTo(0,0)}
+else if("marks"in b.dataset){S.marks=!S.marks;L("ang-s",S);document.getElementById("dt").classList.toggle("plain",!S.marks)}});
+addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
