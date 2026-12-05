@@ -8,27 +8,28 @@ SHELL = """<!DOCTYPE html>
 <meta name="theme-color" content="{color}">
 <meta name="format-detection" content="telephone=no">
 <title>{title}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/engine.css">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="../assets/favicon-32.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script>window.SUBJ={data};</script>
-<script src="../assets/engine.js"></script>
+<script src="../assets/core.js?v=4"></script>
+<script src="data/{name}.js?v={ver}"></script>
+<script>window.SUBJ=window.SUBJS["{key}"];</script>
+<script src="../assets/engine.js?v=4"></script>
 </body>
 </html>
 """
 
 
-def G(s,o,a,w="",alt=None): return dict(s=s,o=o,a=a,w=w,**({"alt":alt} if alt else {}))
-def Q(q,o,a,w="",alt=None): return dict(q=q,o=o,a=a,w=w,**({"alt":alt} if alt else {}))
-def TF(q,a,w="",alt=None): return dict(k="tf",q=q,a=a,w=w,**({"alt":alt} if alt else {}))
+def G(s,o,a,w="",alt=None,**kw): return dict(s=s,o=o,a=a,w=w,**({"alt":alt} if alt else {}),**kw)
+def Q(q,o,a,w="",alt=None,**kw): return dict(q=q,o=o,a=a,w=w,**({"alt":alt} if alt else {}),**kw)
+def TF(q,a,w="",alt=None,**kw): return dict(k="tf",q=q,a=a,w=w,**({"alt":alt} if alt else {}),**kw)
 def IN(q,a,w="",alt=None,has=False,cs=False):
     d=dict(k="in",q=q,a=a,w=w)
     if has: d["has"]=True
@@ -68,11 +69,32 @@ def interleave(old, new, every=3):
     return out
 
 
+def FR(q,a,w="",alt=None,u="",fig=None,loose=False,ref=None):
+    """a – Fraction arba int; saugoma [sveikoji, skaitiklis, vardiklis] paprasčiausiu pavidalu"""
+    from fractions import Fraction
+    a=Fraction(a); W=a.numerator//a.denominator; r=a-W
+    d=dict(k="fr",q=q,a=[W,r.numerator,r.denominator if r else 1],w=w)
+    if u: d["u"]=u
+    if fig: d["fig"]=fig
+    if loose: d["loose"]=True
+    if ref: d["ref"]=ref
+    if alt: d["alt"]=alt
+    return d
+def LINE(q,items,w="",alt=None):
+    return dict(k="line",q=q,items=items,w=w,**({"alt":alt} if alt else {}))
+
+import os, hashlib
 def write(path, subj):
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
-    json.dump({"title":subj["title"],"answers":answers}, open(path.replace(".html",".answers.json").replace("/site/","/build/out_"), "w", encoding="utf-8"), ensure_ascii=False)
-    html = SHELL.format(color={"5":"#1d4f91","3":"#5b2a86"}[subj.get("grade","5")], title=subj["title"],
-                        data=json.dumps(subj, ensure_ascii=False))
+    os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
+    name=os.path.basename(path).replace(".html","")
+    json.dump({"title":subj["title"],"answers":answers}, open("/home/claude/build/out_5-klase/"+name+".answers.json", "w", encoding="utf-8"), ensure_ascii=False)
+    js='(window.SUBJS=window.SUBJS||{})['+json.dumps(subj["key"])+']='+json.dumps(subj, ensure_ascii=False)+';\n'
+    open(os.path.dirname(path)+"/data/"+name+".js","w",encoding="utf-8").write(js)
+    ats='(window.ATS=window.ATS||{})['+json.dumps(subj["key"])+']='+json.dumps(answers, ensure_ascii=False)+';\n'
+    open(os.path.dirname(path)+"/data/"+name+"-ats.js","w",encoding="utf-8").write(ats)
+    ver=hashlib.md5(js.encode()).hexdigest()[:8]
+    html = SHELL.replace("{color}",{"5":"#1d4f91","3":"#5b2a86"}[subj.get("grade","5")]).replace("{title}",subj["title"]).replace("{name}",name).replace("{ver}",ver).replace("{key}",subj["key"])
     open(path, "w", encoding="utf-8").write(html)
     n = sum(len(t["q"]) for t in subj["topics"])
     print(path, "tasks:", n, "paper:", len(subj["paper"]))

@@ -1,16 +1,19 @@
 const fs=require("fs");
 const norm=(s,cs)=>{s=String(s).replace(/[„“”"'.,!?;:()–—-]/g," ").replace(/\s+/g," ").trim();return cs?s:s.toLowerCase()};
 let bad=0;const err=(...a)=>{bad++;console.log("ERR",...a)};
-const FILES=["5-klase/fonetika","5-klase/anglu","5-klase/istorija","3-klase/matematika"];
+const FILES=["5-klase/fonetika","5-klase/anglu","5-klase/istorija","5-klase/matematika"].filter(f=>fs.existsSync("/home/claude/site/"+f.replace("5-klase/","5-klase/data/")+".js"));
 let out="";
-const fmt=q=>{const k=q.k||"ch";if(k==="ch")return (q.s||q.q)+" ["+q.o.join(" | ")+"] => "+q.a+" ~ "+q.w;if(k==="tf")return "TAIP/NE: "+q.q+" => "+(q.a?"taip":"ne")+" ~ "+q.w;if(k==="in")return "ĮRAŠYK: "+q.q+" => "+q.a[0]+" ~ "+q.w;if(k==="match")return "SUJUNK: "+q.q+" "+q.p.map(p=>p.join(" → ")).join("; ");if(k==="order")return "TVARKA: "+q.q+" "+q.items.join(" > ")+" ~ "+q.w;if(k==="sort")return "RŪŠIUOK: "+q.q+" ["+q.g+"] "+q.items.map(x=>x[0]+" = "+q.g[x[1]]).join(", ")+" ~ "+q.w;if(k==="tap")return "RASK KLAIDĄ: "+q.q+" "+q.t.join(" ")+" => klaida: "+q.t[q.a]+" → "+q.fix+" ~ "+q.w;if(k==="cross")return "KRYŽIAŽODIS: "+q.rows.map(r=>r.c+" = "+r.a).join("; ")+" | raktažodis "+q.kw;return "SAVAIS ŽODŽIAIS: "+q.q+" :: pavyzdys: "+q.m};
+const fmt=q=>{const k=q.k||"ch";if(k==="ch")return (q.s||q.q)+" ["+q.o.join(" | ")+"] => "+q.a+" ~ "+q.w;if(k==="tf")return "TAIP/NE: "+q.q+" => "+(q.a?"taip":"ne")+" ~ "+q.w;if(k==="in")return "ĮRAŠYK: "+q.q+" => "+q.a[0]+" ~ "+q.w;if(k==="match")return "SUJUNK: "+q.q+" "+q.p.map(p=>p.join(" → ")).join("; ");if(k==="order")return "TVARKA: "+q.q+" "+q.items.join(" > ")+" ~ "+q.w;if(k==="sort")return "RŪŠIUOK: "+q.q+" ["+q.g+"] "+q.items.map(x=>x[0]+" = "+q.g[x[1]]).join(", ")+" ~ "+q.w;if(k==="tap")return "RASK KLAIDĄ: "+q.q+" "+q.t.join(" ")+" => klaida: "+q.t[q.a]+" → "+q.fix+" ~ "+q.w;if(k==="fr")return "APSKAIČIUOK: "+q.q+" => "+q.a.join(" ")+(q.u?" "+q.u:"")+" ~ "+q.w;if(k==="line")return "LAIKO JUOSTA: "+q.q+" "+q.items.map(x=>x[1]+" "+x[0]).join("; ");if(k==="cross")return "KRYŽIAŽODIS: "+q.rows.map(r=>r.c+" = "+r.a).join("; ")+" | raktažodis "+q.kw;return "SAVAIS ŽODŽIAIS: "+q.q+" :: pavyzdys: "+q.m};
 for(const f of FILES){
- const D=JSON.parse(fs.readFileSync("/home/claude/site/"+f+".html","utf8").match(/window\.SUBJ=(\{[\s\S]*?\});<\/script>/)[1]);
+ const src=fs.readFileSync("/home/claude/site/"+f.replace("5-klase/","5-klase/data/")+".js","utf8");const D=JSON.parse(src.slice(src.indexOf("]=")+2,src.lastIndexOf(";")));
  out+="\n===== "+D.title+"\n";
  const chk=(q,where,isAlt,isH)=>{const k=q.k||"ch";
   if(k==="ch"){if(!q.o.includes(q.a))err(where,"ans not in opts");if(new Set(q.o).size!==q.o.length)err(where,"dup opts");if(q.s&&q.s.split("_").length!==2)err(where,"gap count",q.s)}
   if(k==="in"){const ok=q.a.some(a=>q.has?norm(q.a[0],q.cs).includes(norm(a,q.cs)):norm(q.a[0],q.cs)===norm(a,q.cs));if(!ok)err(where,"a0 fails")}
   if(k==="tf"&&typeof q.a!=="boolean")err(where,"tf");
+  if(k==="fr"){const[w,n,d]=q.a;if(!(Number.isInteger(w)&&Number.isInteger(n)&&d>0&&n<d))err(where,"fr form");const g=(a,b)=>b?g(b,a%b):a;if(n&&g(n,d)!==1)err(where,"fr not simplified")}
+  if(k==="line"&&new Set(q.items.map(x=>x[1])).size!==q.items.length)err(where,"line dup years");
+  if(q.ref&&q.ref.m!=null&&!D.memo[q.ref.m])err(where,"bad ref");
   if(k==="sort"){if(q.items.some(x=>x[1]>=q.g.length))err(where,"sort idx");if(new Set(q.items.map(x=>x[0])).size!==q.items.length)err(where,"sort dup")}
   if(k==="match"&&new Set(q.p.map(x=>x[1])).size!==q.p.length)err(where,"match dup");
   if(k==="order"&&new Set(q.items).size!==q.items.length)err(where,"order dup");
@@ -23,7 +26,7 @@ for(const f of FILES){
  D.topics.forEach(t=>{out+="\n-- "+t.n+"\n";t.q.forEach((q,i)=>{chk(q,f+":"+t.id+":"+(i+1));out+=(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="   panaši: "+fmt(q.alt)+"\n"});
    out+="  [Nori sudėtingiau?]\n";(t.h||[]).forEach((q,i)=>{chk(q,f+":"+t.id+":h"+(i+1),false,true);out+="  H"+(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="     panaši: "+fmt(q.alt)+"\n"})});
  out+="\n-- Atmintinė\n"+D.memo.map(m=>m.h+": "+(m.tb?m.tb.map(r=>r.join(" | ")).join(" / "):"")+" "+(m.li||[]).join(" / ")).join("\n").replace(/<[^>]+>/g,"")+"\n";
- const A=JSON.parse(fs.readFileSync("/home/claude/build/out_"+f+".answers.json","utf8"));
+ const A=JSON.parse(fs.readFileSync("/home/claude/build/out_"+f+".answers.json","utf8"));D.topics.forEach(t=>{if(t.ref&&t.ref.m!=null&&!D.memo[t.ref.m])err(t.id,"bad topic ref")});
  out+="\n-- Ant lapo\n"+D.paper.map((p,i)=>(i+1)+". "+p.t+": "+p.d.replace(/<[^>]+>/g," ")+" || ATS.: "+A.answers[i][1].replace(/<[^>]+>/g," ")).join("\n")+"\n";
 }
 fs.writeFileSync("/home/claude/build/review/visos_uzduotys.txt",out);

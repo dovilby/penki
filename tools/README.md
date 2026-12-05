@@ -1,22 +1,28 @@
 # Įrankiai naujai temai
 
-Svetainė – statiniai HTML puslapiai. Kiekvienas dalykas = vienas HTML failas su `window.SUBJ={...}` duomenimis; juos atvaizduoja bendras `assets/engine.js`.
+Svetainė – statiniai puslapiai. Kiekvienas dalykas = `5-klase/<dalykas>.html` + duomenys `5-klase/data/<dalykas>.js`
+(ir atsakymai tėvams `5-klase/data/<dalykas>-ats.js`). Viską atvaizduoja `assets/core.js` ir `assets/engine.js`.
 
-## Duomenų schema (`window.SUBJ`)
-- `key` – unikalus raktas (pažanga saugoma `localStorage` "uzd-"+key). Pakeitus key, pažanga prasideda iš naujo.
-- `grade` – "5" (mėlyna) arba "3" (violetinė); `tts` – "en-GB" tik anglų kalbai.
-- `memo` – atmintinė: [{h, li:[...]}] arba {h, th:true, tb:[[...]], say:[stulpeliai įgarsinimui]}.
-- `topics` – [{id, n, s, r:[taisyklės], q:[užduotys], h:[sudėtingesnės]}].
-- `paper` – [{t, d}] užduotys ant lapo (atsakymai laikomi atskirai, ne svetainėje).
+## Duomenų schema
+- `key` – unikalus raktas (pažanga saugoma naršyklėje pagal jį). Pakeitus raktą, pažanga prasideda iš naujo.
+- `title`, `book` (pvz., „Matematikos vadovėlis“), `tts: "en-GB"` – tik anglų kalbai.
+- `memo` – atmintinė: `[{h, li:[...]}]` arba lentelė `{h, th:true, tb:[[...]], say:[stulpeliai įgarsinimui]}`.
+- `topics` – `[{id, n, s, r:[taisyklės], ref:{m: atmintinės nr., p: "p. 88–93"}, q:[užduotys], h:[sudėtingesnės]}]`.
+- `paper` – užduotys ant lapo `[{t, d, ans}]` (atsakymai keliami į atskirą failą tėvams).
+- `links` – naudingos nuorodos `[{t, u, d}]`.
+- Trupmenos tekste rašomos `{3/4}` arba `{2 1/3}`.
 
 ## Užduočių tipai (common.py)
-Q (pasirink), TF (taip/ne), IN (įrašyk), MATCH (poros), ORDER (eilė), SORT (rūšiuok), OPEN (laisvas atsakymas), TAP (rask klaidą), CROSS (kryžiažodis).
-Kiekviena automatiškai tikrinama užduotis turi `alt` – analogišką užduotį, rodomą suklydus.
+Q / G (pasirink), TF (taip/ne), IN (įrašyk), FR (trupmena), MATCH (poros), ORDER (eilė), SORT (rūšiuok),
+TAP (rask klaidą), LINE (laiko juosta), CROSS (kryžiažodis), OPEN (laisvas atsakymas).
+Kiekviena automatiškai tikrinama užduotis turi `alt` – panašią užduotį, rodomą suklydus.
+
+## Kontrolinių kalendorius
+`assets/core.js` → `TESTS` (data, dalykas, kas tikrinama).
 
 ## Darbo eiga
-1. Vadovėlio nuotraukos → temų ir faktų sąrašas (tik iš nuotraukų).
-2. Faktus patikrinti patikimais šaltiniais (VLE, švietimo portalai, vadovėliai).
-3. Parašyti dalyko failą (pvz., `m3.py`) su common.py pagalbinėmis funkcijomis → `python3 m3.py`.
-4. Patikrinti: `node check.js` (struktūra), `python3 arith.py` (aritmetika), `python3 eqcheck.py` (lygtys).
-5. Įtraukti į `classpage.py` sąrašą ir `sw.js` PRE sąrašą (veikimui be interneto).
-6. Įkelti failus į GitHub (Add file → Upload files) ir patikrinti telefone.
+1. Iš vadovėlio temų sudaryti užduotis; faktus patikrinti patikimais šaltiniais.
+2. Parašyti dalyko failą su common.py funkcijomis ir paleisti.
+3. Patikrinti: `node check.js`.
+4. Įtraukti į `TESTS` ir `sw.js`.
+5. Įkelti failus į GitHub (Add file → Upload files) ir patikrinti telefone.
