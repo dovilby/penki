@@ -70,6 +70,16 @@ OPEN = {
  ("Ką Gediminas suprato apie valstybę? Ką jis darė?", ["Suprato, kad tautą išgelbės stipri valstybė","Taikiai sugyveno įvairių tikėjimų ir tautų žmonės","Sąjunga su Lenkija arba kvietė amatininkus ir pirklius"]),
 "Kodėl Lietuvai buvo naudinga, kad ją ilgai valdė Gediminaičių dinastija?":
  ("Kuo savas valdovas geresnis už svetimą? Kaip giminė išgarsėjo?", ["Savas valdovas rūpinosi tėvyne ir žmonėmis","Giminė susigiminiavo su kitų šalių valdovais, tapo žinoma Europoje"]),
+"Pažiūrėk aplinkui. Parašyk 2 sakinius, ką žmonės veikia dabar.":
+ ("Ką dabar daro mama, brolis, katinas? Paklausk: ką veikia?", ["Parašyti 2 sakiniai","Veiksmažodžiai nusako, kas vyksta dabar (pvz., skaito, žiūri)","Sakiniai prasideda didžiąja raide ir baigiasi tašku"]),
+"Paaiškink, kaip parašysi žodį, kuris atsako į klausimą ką veikiame?, jei žinai žodį „galvoja“.":
+ ("Ką pridedame, kai kalbame apie save ir kitus (mes)?", ["Prie žodžio pridedu -me","Gaunu galvojame"]),
+"Parašyk 3 sakinius apie tai, ką tavo šeima veikia prieš šventes. Rašyk esamuoju laiku.":
+ ("Ką veikia mama, tėtis? Ką veiki tu? Ką veikiate visi kartu?", ["Parašyti 3 sakiniai","Visi veiksmažodžiai esamojo laiko (puošiame, kepa...)","Sakiniai prasideda didžiąja raide ir baigiasi tašku"]),
+"Kuo skiriasi žodžiai „neša“ ir „nešė“? Paaiškink.":
+ ("Kada vyksta veiksmas: dabar ar anksčiau?", ["Neša – vyksta dabar (esamasis laikas)","Nešė – vyko anksčiau"]),
+"Sugalvok po sakinį su žodžiais „randa“ ir „rado“. Kuo jie skiriasi?":
+ ("Pradėk: Šiandien ... randa ... Vakar ... rado ...", ["Yra sakinys su žodžiu randa","Yra sakinys su žodžiu rado","Paaiškinta: randa – dabar, rado – anksčiau"]),
 }
 def apply(subj):
     n=0

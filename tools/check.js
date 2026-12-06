@@ -1,7 +1,7 @@
 const fs=require("fs");
 const norm=(s,cs)=>{s=String(s).replace(/[„“”"'.,!?;:()–—-]/g," ").replace(/\s+/g," ").trim();return cs?s:s.toLowerCase()};
 let bad=0;const err=(...a)=>{bad++;console.log("ERR",...a)};
-const FILES=["site/5-klase/fonetika","site/5-klase/anglu","site/5-klase/istorija","site/5-klase/matematika","site3/3-klase/matematika"];
+const FILES=["site/5-klase/fonetika","site/5-klase/anglu","site/5-klase/istorija","site/5-klase/matematika","site3/3-klase/matematika","site3/3-klase/lietuviu"];
 let out="";
 const fmt0=q=>{const k=q.k||"ch";if(k==="ch")return (q.s||q.q)+" ["+q.o.join(" | ")+"] => "+q.a+" ~ "+q.w;if(k==="tf")return "TAIP/NE: "+q.q+" => "+(q.a?"taip":"ne")+" ~ "+q.w;if(k==="in")return "ĮRAŠYK: "+q.q+" => "+q.a[0]+" ~ "+q.w;if(k==="match")return "SUJUNK: "+q.q+" "+q.p.map(p=>p.join(" → ")).join("; ");if(k==="order")return "TVARKA: "+q.q+" "+q.items.join(" > ")+" ~ "+q.w;if(k==="sort")return "RŪŠIUOK: "+q.q+" ["+q.g+"] "+q.items.map(x=>x[0]+" = "+q.g[x[1]]).join(", ")+" ~ "+q.w;if(k==="tap")return "RASK KLAIDĄ: "+q.q+" "+q.t.join(" ")+" => klaida: "+q.t[q.a]+" → "+q.fix+" ~ "+q.w;if(k==="fr")return "APSKAIČIUOK: "+q.q+" => "+q.a.join(" ")+(q.u?" "+q.u:"")+" ~ "+q.w;if(k==="line")return "LAIKO JUOSTA: "+q.q+" "+q.items.map(x=>x[1]+" "+x[0]).join("; ");if(k==="cross")return "KRYŽIAŽODIS: "+q.rows.map(r=>r.c+" = "+r.a).join("; ")+" | raktažodis "+q.kw;return "SAVAIS ŽODŽIAIS: "+q.q+" :: pavyzdys: "+q.m};
 const fmt=q=>fmt0(q)+(q.hint?" [UŽUOMINA: "+q.hint+"]":"")+(q.fig?" [PAVEIKSLĖLIS: "+JSON.stringify(q.fig)+"]":"");

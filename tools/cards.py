@@ -19,6 +19,7 @@ BADGE = {
     "mat5-trupmenos": {"sudetis": "Sudėties ir atimties meistras", "misrieji": "Mišriųjų skaičių žinovas", "daugyba": "Daugybos meistras",
                        "desniai": "Dėsnių žinovas", "pagrindai": "Trupmenų pagrindų žinovas"},
     "en5-nicholas-v2": {"zodziai": "Žodžių žinovas", "past": "Past Simple meistras", "tekstas": "Didžiųjų raidžių žinovas"},
+    "lt3-esamasis": {"esamasis": "Dabarties žinovas", "asmenys": "Asmenų meistras", "galunes": "Galūnių meistras", "dabar": "Laiko keitėjas"},
     "mat3-reiskiniai": {"reisk": "Reiškinių žinovas", "demuo": "Dėmenų detektyvas", "turinys": "Atimties detektyvas",
                         "daug": "Daugybos ir dalybos žinovas", "uzd": "Uždavinių sprendėjas"},
 }
@@ -129,7 +130,22 @@ def m3(s):
     c.append(["Kurie veiksmai atliekami pirmiausia?", "Daugyba ir dalyba, paskui – sudėtis ir atimtis: 14 + 5 · 9 = 14 + 45 = 59."])
     return c
 
-MAKERS = {"hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+def lt3(s):
+    c = [["Kada vyksta veiksmas, kurį nusako esamojo laiko veiksmažodis?", "Dabar (šiuo metu)."],
+         ["Į kokius klausimus atsako esamojo laiko veiksmažodžiai?", "ką veikiu? ką veiki? ką veikia? ką veikiame? ką veikiate?"]]
+    T = [m for m in s["memo"] if m.get("tb")][0]["tb"]
+    verbs = T[0][2:]
+    for row in T[1:]:
+        for v, f in zip(verbs, row[2:]):
+            c.append([row[0] + " ... (" + v + ")", f])
+    for a in ["laiko", "kelia", "žiūri"]:
+        c.append([a + " + me = ?", {"laiko": "laikome", "kelia": "keliame", "žiūri": "žiūrime"}[a]])
+        c.append([a + " + te = ?", {"laiko": "laikote", "kelia": "keliate", "žiūri": "žiūrite"}[a]])
+    for old, new in [("rado", "randa"), ("ėmė", "ima"), ("pajuto", "pajunta"), ("troško", "trokšta"), ("buvo", "yra")]:
+        c.append(["Anksčiau – " + old + ". O dabar?", new])
+    return c
+
+MAKERS = {"lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
 def apply(subj):
     k = subj["key"]
