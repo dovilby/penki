@@ -37,7 +37,7 @@ def hist(s):
         c.append([y + " m. – kuris amžius?", a])
     for v, y in _tb(s, "Valdymo metai"):
         c.append(["Kada valdė " + v + "?", y])
-    c += [["Vienintelis vainikuotas Lietuvos karalius", "Mindaugas"],
+    c += [["Kas buvo vienintelis vainikuotas (karūnuotas) Lietuvos karalius?", "Mindaugas"],
           ["Mindaugo žmona", "Morta"],
           ["Gedimino sūnūs", "Algirdas ir Kęstutis"],
           ["Algirdo sūnus", "Jogaila"],
@@ -54,7 +54,7 @@ def hist(s):
         c.append(["Ką reiškia „" + t + "“?", m[0].upper() + m[1:] + "."])
     c += [["Vytis", "Šarvuotas raitelis su kalaviju ir skydu – Lietuvos herbas."],
           ["Gediminaičių stulpai", "Gediminaičių dinastijos herbas."],
-          ["Jogailaičių kryžius", "Dvigubas kryžius."],
+          ["Jogailaičių kryžius", "Dvigubas auksinis kryžius mėlyname lauke – Jogailaičių dinastijos herbas, vienas iš Lietuvos valstybės simbolių."],
           ["Kokią šventę minime liepos 6 d.?", "Valstybės dieną."],
           ["Ką minime liepos 15 d.?", "Žalgirio mūšio dieną."]]
     return c
