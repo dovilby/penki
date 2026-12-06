@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=24">
+<link rel="stylesheet" href="../assets/engine.css?v=25">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=24"></script>
+<script src="../assets/site.js?v=25"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=24"></script>
+<script src="../assets/core.js?v=25"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=24"></script>
+<script src="../assets/engine.js?v=25"></script>
 </body>
 </html>
 """
@@ -87,9 +87,23 @@ def LINE(q,items,w="",alt=None):
     return dict(k="line",q=q,items=items,w=w,**({"alt":alt} if alt else {}))
 
 import os, hashlib
+def stabilize(subj):
+    """Kiekviena užduotis gauna pastovų numerį (kid), kad išėmus ar pakeitus kitas užduotis vaiko pažanga neprisirištų prie kito klausimo."""
+    import hashlib
+    drop=subj.pop("_drop",{}); rekey=subj.pop("_rekey",{})
+    for t in subj["topics"]:
+        for part,lst in (("q",t["q"]),("h",t.get("h",[]))):
+            for i,q in enumerate(lst): q.setdefault("kid",i)
+            tag=t["id"]+(":h" if part=="h" else "")
+            for i in rekey.get(tag,[]): lst[i]["kid"]=str(lst[i]["kid"])+"r"
+            for i in sorted(drop.get(tag,[]),reverse=True): lst.pop(i)
+    sig=json.dumps([[t["id"],[q["kid"] for q in t["q"]],[q["kid"] for q in t.get("h",[])]] for t in subj["topics"]])
+    subj["kv"]=hashlib.sha1(sig.encode()).hexdigest()[:10]
+
 def write(path, subj):
     import openkp; openkp.apply(subj)
     import cards; cards.apply(subj)
+    stabilize(subj)
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
     os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
     name=os.path.basename(path).replace(".html","")

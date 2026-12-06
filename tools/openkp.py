@@ -72,7 +72,7 @@ OPEN = {
  ("Kuo savas valdovas geresnis už svetimą? Kaip giminė išgarsėjo?", ["Savas valdovas rūpinosi tėvyne ir žmonėmis","Giminė susigiminiavo su kitų šalių valdovais, tapo žinoma Europoje"]),
 "Pažiūrėk aplinkui. Parašyk 2 sakinius, ką žmonės veikia dabar.":
  ("Ką dabar daro mama, brolis, katinas? Paklausk: ką veikia?", ["Parašyti 2 sakiniai","Veiksmažodžiai nusako, kas vyksta dabar (pvz., skaito, žiūri)","Sakiniai prasideda didžiąja raide ir baigiasi tašku"]),
-"Paaiškink, kaip parašysi žodį, kuris atsako į klausimą ką veikiame?, jei žinai žodį „galvoja“.":
+"Paaiškink, kaip parašysi žodį, kuris atsako į klausimą „ką veikiame?“, jei žinai žodį „galvoja“.":
  ("Ką pridedame, kai kalbame apie save ir kitus (mes)?", ["Prie žodžio pridedu -me","Gaunu galvojame"]),
 "Parašyk 3 sakinius apie tai, ką tavo šeima veikia prieš šventes. Rašyk esamuoju laiku.":
  ("Ką veikia mama, tėtis? Ką veiki tu? Ką veikiate visi kartu?", ["Parašyti 3 sakiniai","Visi veiksmažodžiai esamojo laiko (puošiame, kepa...)","Sakiniai prasideda didžiąja raide ir baigiasi tašku"]),
