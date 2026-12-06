@@ -182,7 +182,7 @@ SUM = {
                      ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
-    "en5-nicholas-v2": None, "mat3-reiskiniai": None, "gm5-lasteles": None, "lt3-esamasis": None,
+    "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "lt3-esamasis": None,
 }
 def summary(subj):
     cfg = SUM.get(subj["key"], None)
