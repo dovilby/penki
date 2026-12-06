@@ -5,9 +5,9 @@ OPEN = {
 "Sugalvok sakinį, kuriame būtų žodžiai „lyja“ ir „lijo“. Paaiškink, kodėl jie rašomi skirtingai.":
  ("Ištark abu žodžius: kuriame garsas ilgas, kuriame trumpas?", ["Sakinyje yra abu žodžiai: lyja ir lijo","Lyja – tariame ilgai, todėl y","Lijo – tariame trumpai, todėl i"]),
 "Kodėl žodis „rugiagėlė“ rašomas su ia?":
- ("Iš kokių dviejų žodžių sudarytas šis žodis?", ["Tai sudurtinis žodis (rugys + gėlė)","Tarp sudurtinio žodžio dalių rašome ia"]),
+ ("Iš kokių dviejų žodžių sudarytas šis žodis?", ["Tai sudurtinis žodis (rugys + gėlė)","Po minkšto priebalsio tarp sudurtinio žodžio dalių rašome ia"]),
 "Kodėl „ledas“ rašome su e, o „Aliaska“ – su ia?":
- ("Kuris žodis lietuviškas, o kuris atėjęs iš kitos kalbos?", ["Ledas – lietuviškas žodis, šaknyje rašome e","Aliaska – nelietuviškos kilmės žodis, rašome ia"]),
+ ("Kuris žodis lietuviškas, o kuris atėjęs iš kitos kalbos?", ["Ledas – lietuviškas žodis, kamiene rašome e","Aliaska – nelietuviškos kilmės žodis, rašome ia"]),
 "Kas yra supanašėjimas? Pateik pavyzdį ir tikrinamąjį žodį.":
  ("Pagalvok apie žodį dirbti: ką girdime ir ką rašome?", ["Priebalsis tariamas panašiai į šalia esantį","Yra pavyzdys (pvz., dirbti – tariame [p])","Yra tikrinamasis žodis (pvz., dirba)"]),
 "Kodėl žodį „pusseserė“ rašome su dviem s?":
@@ -70,7 +70,7 @@ OPEN = {
  ("Ką Gediminas suprato apie valstybę? Ką jis darė?", ["Suprato, kad tautą išgelbės stipri valstybė","Taikiai sugyveno įvairių tikėjimų ir tautų žmonės","Sąjunga su Lenkija arba kvietė amatininkus ir pirklius"]),
 "Kodėl Lietuvai buvo naudinga, kad ją ilgai valdė Gediminaičių dinastija?":
  ("Kuo savas valdovas geresnis už svetimą? Kaip giminė išgarsėjo?", ["Savas valdovas rūpinosi tėvyne ir žmonėmis","Giminė susigiminiavo su kitų šalių valdovais, tapo žinoma Europoje"]),
-"Pažiūrėk aplinkui. Parašyk 2 sakinius, ką žmonės veikia dabar.":
+"Pažiūrėk aplinkui. Parašyk 2 sakinius apie tai, ką žmonės veikia dabar.":
  ("Ką dabar daro mama, brolis, katinas? Paklausk: ką veikia?", ["Parašyti 2 sakiniai","Veiksmažodžiai nusako, kas vyksta dabar (pvz., skaito, žiūri)","Sakiniai prasideda didžiąja raide ir baigiasi tašku"]),
 "Paaiškink, kaip parašysi žodį, kuris atsako į klausimą „ką veikiame?“, jei žinai žodį „galvoja“.":
  ("Ką pridedame, kai kalbame apie save ir kitus (mes)?", ["Prie žodžio pridedu -me","Gaunu galvojame"]),

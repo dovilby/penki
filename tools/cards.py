@@ -77,28 +77,28 @@ def lt(s):
          ["Priešakinės eilės balsiai", "e, ę, ė, i, į, y"],
          ["Užpakalinės eilės balsiai", "a, ą, o, u, ų, ū"],
          ["Priešdėlis pri- rašomas su i ar su y?", "Visada su i: prisiminti, pridėjo."],
-         ["Ką rašome lietuviško žodžio šaknyje: e ar ia?", "e: medis, kelias."],
-         ["Kur rašome ia?", "Tarp sudurtinio žodžio dalių (rugiagėlė), priesagose, prieš kurias t, d virsta č, dž (aukščiausias, posėdžiauti), tarptautinėse nepatikrinamose priesagose (transliacija), kai kuriuose nelietuviškos kilmės žodžiuose (pliažas)."],
+         ["Ką rašome lietuviško žodžio kamiene: e ar ia?", "e: medis, kelias."],
+         ["Kur rašome ia?", "Po minkšto priebalsio tarp sudurtinio žodžio dalių (rugiagėlė), priesagose, prieš kurias t, d virsta č, dž (aukščiausias, posėdžiauti), tarptautinėse nepatikrinamose priesagose (transliacija), kai kuriuose nelietuviškos kilmės žodžiuose (pliažas)."],
          ["Kokius žodžius su e reikia įsiminti?", "vienetas, šešetas, keletas; bet, beje, ne, nes"],
-         ["Šaknyje rašome iau ar eu?", "iau: džiaugtis, paliaubos."]]
+         ["Kamiene rašome iau ar eu?", "iau: džiaugtis, paliaubos."]]
     for a, b in zip(sk, du):
         c.append(["Kokia skardžiojo priebalsio " + a + " dusli pora?", b])
     c += [["Kurie priebalsiai neturi poros?", "Pusbalsiai v, j, l, m, n, r (jie tariami skardžiai) ir f."],
-          ["Kas yra supanašėjimas?", "Prieš duslųjį tariame dusliai (dirbti → [dirpti]), prieš skardųjį – skardžiai (lipdavo → [libdavo])."],
+          ["Kas yra supanašėjimas?", "Prieš duslųjį tariame dusliai (dirbti → [dirpti]), prieš skardųjį b, d, g, z, ž – skardžiai (lipdavo → [libdavo]). Žodžio gale g, d, ž tariame dusliai: daug [dauk], už [uš]. Prieš l, m, n, r, v, j tarimas nesikeičia."],
           ["Kas yra susiliejimas?", "Du vienodi priebalsiai tariami kaip vienas, bet rašome abu: perrašyti, užžėlė, iššovė, pusseserė."],
           ["Prieš kurias raides rašome minkštumo ženklą i?", "Prieš a, ą, u, ū, ų, o: siūlas."],
           ["Ar po j rašome minkštumo ženklą i?", "Ne: joja."],
-          ["Ar žodžio pradžioje prieš ie rašome j?", "Ne: ieva. Išimtis: jie, jiems."],
+          ["Ar žodžio pradžioje prieš ie rašome j?", "Ne: ieva. Išimtis: jie, jiems ir kai kurie tikriniai daiktavardžiai bei iš jų padaryti žodžiai (Jieznas, jieznietis)."],
           ["Kas yra dvibalsis?", "Du balsiai viename skiemenyje: lai-mė (bet pa-i-ma – ne dvibalsis)."],
           ["Sudėtiniai dvibalsiai", "au, ai, ei, ui – tariami kaip du garsai."],
           ["Sutaptiniai dvibalsiai", "uo, ie – tariami kaip vienas garsas."],
           ["Kas yra mišrusis dvigarsis?", "Balsis a, e, i, u + l, m, n, r viename skiemenyje: kal-ba (bet ve-ria)."],
-          ["Kokie i, u mišriuosiuose dvigarsiuose?", "Visada trumpi: vilkas, šimtas, kurmis. Antrinės kilmės dvigarsiai rašomi su y, ū: žvyrduobė, dūmtraukis, žemyn, aukštyn."]]
+          ["Kokie i, u mišriuosiuose dvigarsiuose?", "Visada trumpi: vilkas, šimtas, kurmis. Atsimink: antrinės kilmės dvigarsiuose sudurtiniuose žodžiuose rašome kaip žodyje, iš kurio kilo (žvyrduobė – žvyras, dūmtraukis – dūmai, bet viduržemis – vidurys)."]]
     c += [["Abejoji: i ar y, u ar ū? Kaip pasitikrinti?", "Aiškiai ištark arba rask žodį, kuriame garsas kirčiuotas: pìlį, gývas."],
           ["Abejoji: b ar p, g ar k? Kaip pasitikrinti?", "Rask žodį, kuriame po priebalsio eina balsis: dirba, bėga."],
           ["Abejoji: s ar š prieš č? Kaip pasitikrinti?", "Rask žodį su t: rūpesčiai – rūpestis."],
           ["Abejoji: ie ar ė, uo ar o? Kaip pasitikrinti?", "Suskiemenuok ir aiškiai ištark: žie-ma, duo-na."],
-          ["Abejoji: i ar y prieš l, m, n, r? Kaip pasitikrinti?", "Patikrink, ar balsis ir l, m, n, r yra viename skiemenyje: vil-kas (i), bet vy-ras (y)."]]
+          ["Abejoji: i ar y, u ar ū prieš l, m, n, r? Kaip pasitikrinti?", "Jei balsis ir l, m, n, r viename skiemenyje – rašyk i, u: vil-kas. Jei ne – ištark ir rask kirčiuotą formą: vý-ras (y), pì-lį (i). Atsimink: antrinės kilmės dvigarsiai – priesagose -yn (aukštyn, žemyn), o sudurtiniuose žodžiuose rašome kaip žodyje, iš kurio jie kilo (žvyrduobė – žvyras)."]]
     return c
 
 def m5(s):
