@@ -47,5 +47,5 @@ svg=(f'<svg viewBox="0 0 {W} {H}" width="100%" style="max-width:{W}px;display:bl
 for n,(nm,la,lo) in P.items(): print(nm,"sausumoje" if not water.contains(Point(lo,la)) else "VANDENYJE?!", globe.is_land(la,lo))
 print("Baltijos etiketė vandenyje:",water.contains(Point(16.6,55.75)) and water.contains(Point(16.6,55.45)))
 print("size",W,H,len(svg))
-json.dump(svg,open("/home/claude/build/map/ldk.json","w"))
-open("/tmp/map.html","w").write("<html><head><meta charset='utf-8'></head><body style='margin:0'>"+svg+"</body></html>")
+json.dump(svg,open("./build/map/ldk.json","w"))
+open("map.html","w").write("<html><head><meta charset='utf-8'></head><body style='margin:0'>"+svg+"</body></html>")

@@ -1,6 +1,6 @@
 import json,re
-h=open('/home/claude/site/3-klase/matematika.html',encoding='utf-8').read()
-D=json.loads(re.search(r'window\.SUBJ=(\{.*?\});</script>',h,re.S).group(1))
+h=open('./site3/3-klase/data/matematika.js',encoding='utf-8').read()
+D=json.loads(h[h.index(']=')+2:h.rindex(';')])
 num=r'(\d{1,3}(?: \d{3})*)'
 v=lambda s:int(s.replace(' ',''))
 eq=re.compile(num+r'\s([+−·:])\s([a-zA-Z◇?])\s=\s'+num+r'|([a-zA-Z◇?])\s([+−·:])\s'+num+r'\s=\s'+num)

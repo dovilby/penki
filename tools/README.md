@@ -10,6 +10,8 @@ Svetainė – statiniai puslapiai. Kiekvienas dalykas = `5-klase/<dalykas>.html`
 - `topics` – `[{id, n, s, r:[taisyklės], ref:{m: atmintinės nr., p: "p. 88–93"}, q:[užduotys], h:[sudėtingesnės]}]`.
 - `paper` – užduotys ant lapo `[{t, d, ans}]` (atsakymai keliami į atskirą failą tėvams).
 - `links` – naudingos nuorodos `[{t, u, d}]`.
+- `cards` – kortelės greitam kartojimui `[[priekis, atgalinė pusė], ...]` (kuriamos `cards.py` iš atmintinės).
+- `topics[].bn` – temos ženkliuko pavadinimas (pvz., „Datų žinovas“), žr. `cards.py`.
 - Trupmenos tekste rašomos `{3/4}` arba `{2 1/3}`.
 
 ## Užduočių tipai (common.py)

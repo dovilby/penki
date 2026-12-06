@@ -1,0 +1,141 @@
+"""Kortelės greitam kartojimui ir temų ženkliukų pavadinimai.
+Kortelių turinys imamas iš atmintinės (tos pačios lentelės ir sakiniai), kad faktai visur sutaptų."""
+import re
+
+def _tb(subj, h):
+    for m in subj["memo"]:
+        if m["h"].startswith(h) and m.get("tb"):
+            return m["tb"][1:]
+    raise KeyError(h)
+
+def _plain(s):
+    return re.sub(r"<[^>]+>", "", s)
+
+BADGE = {
+    "hist5-iii-v2": {"datos": "Datų žinovas", "asmenybes": "Valdovų pažinėjas", "savokos": "Sąvokų meistras",
+                     "priezastys": "Priežasčių detektyvas", "paaiskink": "Istorijos pasakotojas", "zemelapis": "Žemėlapio skaitytojas"},
+    "lt5-fonetika-v2": {"balsiai": "Balsių žinovas", "eia": "e ir ia meistras", "priebalsiai": "Priebalsių žinovas",
+                        "minksti": "Minkštumo meistras", "dvibalsiai": "Dvibalsių žinovas", "misrieji": "Dvigarsių meistras"},
+    "mat5-trupmenos": {"sudetis": "Sudėties ir atimties meistras", "misrieji": "Mišriųjų skaičių žinovas", "daugyba": "Daugybos meistras",
+                       "desniai": "Dėsnių žinovas", "pagrindai": "Trupmenų pagrindų žinovas"},
+    "en5-nicholas-v2": {"zodziai": "Žodžių žinovas", "past": "Past Simple meistras", "tekstas": "Didžiųjų raidžių žinovas"},
+    "mat3-reiskiniai": {"reisk": "Reiškinių žinovas", "demuo": "Dėmenų detektyvas", "turinys": "Atimties detektyvas",
+                        "daug": "Daugybos ir dalybos žinovas", "uzd": "Uždavinių sprendėjas"},
+}
+
+def hist(s):
+    c = []
+    for d, e in _tb(s, "Svarbiausios datos"):
+        c.append(["Kas įvyko " + d + "?", e[0].upper() + e[1:] + "."])
+    for e, d in [("Saulės mūšis", "1236 m."), ("Mindaugo krikštas", "1251 m."), ("Mindaugo ir Mortos vainikavimas", "1253 m. liepos 6 d."),
+                 ("Vilnius paminėtas Gedimino laiškuose", "1323 m."), ("Krėvos sutartis", "1385 m."), ("Lietuvos krikštas", "1387 m."),
+                 ("Žalgirio mūšis", "1410 m. liepos 15 d.")]:
+        c.append([e + " – kada?", d])
+    for y, a in _tb(s, "Amžiai"):
+        c.append([y + " m. – kuris amžius?", a])
+    for v, y in _tb(s, "Valdymo metai"):
+        c.append(["Kada valdė " + v + "?", y])
+    c += [["Vienintelis vainikuotas Lietuvos karalius", "Mindaugas"],
+          ["Mindaugo žmona", "Morta"],
+          ["Gedimino sūnūs", "Algirdas ir Kęstutis"],
+          ["Algirdo sūnus", "Jogaila"],
+          ["Kęstučio sūnus", "Vytautas Didysis"],
+          ["Kas vienas kitam buvo Jogaila ir Vytautas?", "Pusbroliai"],
+          ["Iš kur valdė Algirdas? Nuo ko gynė?", "Iš Vilniaus; gynė nuo totorių ir Maskvos."],
+          ["Iš kur valdė Kęstutis? Nuo ko gynė?", "Iš Trakų; gynė nuo kryžiuočių."],
+          ["Jogailos žmona", "Jadvyga"],
+          ["Vytauto Didžiojo žmona", "Ona"],
+          ["Gedimino duktė – Lenkijos karalienė", "Aldona"],
+          ["Kryžiuočių vadas, žuvęs Žalgirio mūšyje", "Ulrichas fon Jungingenas"],
+          ["Paskutinis Gediminaičių dinastijos valdovas", "Žygimantas Augustas (mirė 1572 m.)"]]
+    for t, m in _tb(s, "Sąvokos"):
+        c.append(["Ką reiškia „" + t + "“?", m[0].upper() + m[1:] + "."])
+    c += [["Vytis", "Šarvuotas raitelis su kalaviju ir skydu – Lietuvos herbas."],
+          ["Gediminaičių stulpai", "Ženklas, primenantis vartus ar stulpus."],
+          ["Jogailaičių kryžius", "Dvigubas kryžius."],
+          ["Kokią šventę minime liepos 6 d.?", "Valstybės dieną."],
+          ["Ką minime liepos 15 d.?", "Žalgirio mūšio dieną."]]
+    return c
+
+def en(s):
+    c = [[w, lt] for w, lt in _tb(s, "Žodžiai iš paraštės")]
+    for a, b in _tb(s, "Past Simple – netaisyklingi"):
+        c.append([a + " → Past Simple?", b])
+    for a, b in [("live", "lived"), ("watch", "watched"), ("love", "loved"), ("die", "died"), ("welcome", "welcomed"), ("carry", "carried")]:
+        c.append([a + " → Past Simple?", b])
+    return c
+
+def lt(s):
+    T = [m for m in s["memo"] if m["h"].startswith("3. Skardieji")][0]["tb"]
+    sk, du = T[0][1:], T[1][1:]
+    assert T[0][0] == "Skardieji" and T[1][0] == "Duslieji"
+    c = [["Kurios raidės visada žymi ilguosius balsius?", "ą, ę, į, y, ų, ū, ė"],
+         ["Kurios raidės visada žymi trumpuosius balsius?", "i ir u"],
+         ["Kurios raidės gali žymėti ir ilgą, ir trumpą balsį?", "a, e, o"],
+         ["Priešakinės eilės balsiai", "e, ę, ė, i, į, y"],
+         ["Užpakalinės eilės balsiai", "a, ą, o, u, ų, ū"],
+         ["Priešdėlis pri- rašomas su i ar su y?", "Visada su i: prisiminti, pridėjo."],
+         ["Ką rašome lietuviško žodžio šaknyje: e ar ia?", "e: medis, kelias."],
+         ["Kur rašome ia?", "Sudurtiniuose žodžiuose (rugiagėlė), priesagose (aukščiausias), tarptautinėse priesagose (transliacija), nelietuviškuose žodžiuose (pliažas)."],
+         ["Kokius žodžius su e reikia įsiminti?", "vienetas, šešetas, keletas; bet, beje, ne, nes"],
+         ["Šaknyje rašome iau ar eu?", "iau: džiaugtis, paliaubos."]]
+    for a, b in zip(sk, du):
+        c.append(["Kokia skardžiojo priebalsio " + a + " dusli pora?", b])
+    c += [["Kurie priebalsiai neturi poros?", "v, j, l, m, n, r ir f"],
+          ["Kas yra supanašėjimas?", "Prieš duslųjį tariame dusliai (dirbti → [dirpti]), prieš skardųjį – skardžiai (lipdavo → [libdavo])."],
+          ["Kas yra susiliejimas?", "Du vienodi priebalsiai tariami kaip vienas, bet rašome abu: perrašyti, užžėlė, iššovė, pusseserė."],
+          ["Prieš kurias raides rašome minkštumo ženklą i?", "Prieš a, ą, u, ū, ų, o: siūlas."],
+          ["Ar po j rašome minkštumo ženklą i?", "Ne: joja."],
+          ["Ar žodžio pradžioje prieš ie rašome j?", "Ne: ieva. Išimtis: jie, jiems."],
+          ["Kas yra dvibalsis?", "Du balsiai viename skiemenyje: lai-mė (bet pa-i-ma – ne dvibalsis)."],
+          ["Sudėtiniai dvibalsiai", "au, ai, ei, ui – tariami kaip du garsai."],
+          ["Sutaptiniai dvibalsiai", "uo, ie – tariami kaip vienas garsas."],
+          ["Kas yra mišrusis dvigarsis?", "Balsis a, e, i, u + l, m, n, r viename skiemenyje: kal-ba (bet ve-ria)."],
+          ["Kokie i, u mišriuosiuose dvigarsiuose?", "Dažniausiai trumpi: vilkas, šimtas, kurmis. Išimtys: žvyrduobė, dūmtraukis, žemyn, aukštyn."]]
+    c += [["Abejoji: i ar y, u ar ū? Kaip pasitikrinti?", "Aiškiai ištark arba rask žodį, kuriame garsas kirčiuotas: pìlį, gývas."],
+          ["Abejoji: b ar p, g ar k? Kaip pasitikrinti?", "Rask žodį, kuriame po priebalsio eina balsis: dirba, bėga."],
+          ["Abejoji: s ar š prieš č? Kaip pasitikrinti?", "Rask žodį su t: rūpesčiai – rūpestis."],
+          ["Abejoji: ie ar ė, uo ar o? Kaip pasitikrinti?", "Suskiemenuok ir aiškiai ištark: žie-ma, duo-na."],
+          ["Abejoji: i ar y prieš l, m, n, r? Kaip pasitikrinti?", "Patikrink, ar balsis ir l, m, n, r yra viename skiemenyje: vil-kas (i), bet vy-ras (y)."]]
+    return c
+
+def m5(s):
+    c = [["Taisyklingoji trupmena", "Skaitiklis mažesnis už vardiklį: {3/8}."],
+         ["Netaisyklingoji trupmena", "Skaitiklis didesnis už vardiklį arba jam lygus: {7/4}, {7/7}."],
+         ["Kaip netaisyklingąją trupmeną paversti mišriuoju skaičiumi?", "Skaitiklį dalijame iš vardiklio: {37/15} = {2 7/15} (37 dalijant iš 15 gaunama 2 ir liekana 7)."],
+         ["Kaip mišrųjį skaičių paversti netaisyklingąja trupmena?", "Sveikoji dalis · vardiklis + skaitiklis: {3 3/8} = {27/8} (3 · 8 + 3 = 27)."],
+         ["Kaip suprastinti trupmeną?", "Skaitiklį ir vardiklį dalijame iš to paties skaičiaus: {16/52} = {4/13}."],
+         ["Kas yra mažiausias bendras vardiklis?", "Mažiausias skaičius, kuris dalijasi iš abiejų vardiklių. MBK(4, 6) = 12."],
+         ["Kaip sudėti ar atimti trupmenas su skirtingais vardikliais?", "1) Randame mažiausią bendrą vardiklį. 2) Subendravardikliname. 3) Sudedame arba atimame skaitiklius. 4) Suprastiname ir išskiriame sveikąją dalį."],
+         ["Kaip sudėti mišriuosius skaičius?", "Atskirai sveikąsias dalis ir atskirai trupmenas: {1 1/4} + {2 1/3} = {3 7/12}."],
+         ["Ką daryti, jei atimant trupmeninės dalies neužtenka?", "Vieną vienetą paverčiame trupmena: {5 3/12} = {4 15/12}."],
+         ["Kaip atimti mišrųjį skaičių iš sveiko skaičiaus?", "Sveikąjį skaičių užrašome mišriuoju: 6 − {1 2/3} = {5 3/3} − {1 2/3} = {4 1/3}."],
+         ["Kaip natūralųjį skaičių padauginti iš trupmenos?", "Dauginame tik iš skaitiklio, vardiklis lieka: 4 · {2/3} = {8/3} = {2 2/3}."],
+         ["Kaip padauginti iš mišriojo skaičiaus?", "Pirmiausia mišrųjį paverčiame netaisyklingąja trupmena: 3 · {2 5/7} = 3 · {19/7} = {57/7} = {8 1/7}."]]
+    for n, f, p in _tb(s, "Veiksmų dėsniai"):
+        c.append([n + (" dėsnis" if not n.startswith("Daugyba iš") else ""), f + ". Pvz.: " + p + "."])
+    return c
+
+def m3(s):
+    c = [["Kas yra raidinis reiškinys?", "Reiškinys su raide, pvz., 16 + a."],
+         ["Kaip apskaičiuoti raidinio reiškinio reikšmę?", "Vietoj raidės įrašome skaičių: kai a = 2, 16 + 2 = 18."],
+         ["Kas yra lygtis?", "Lygybė su nežinomuoju: x + 24 = 65."],
+         ["Kas yra lygties sprendinys?", "Skaičius, kurį įrašius vietoj raidės, lygybė tampa teisinga."]]
+    for n, k, p in _tb(s, "Kaip rasti nežinomąjį"):
+        c.append(["Kaip rasti nežinomą " + {"dėmuo": "dėmenį", "turinys": "turinį", "atėminys": "atėminį", "daugiklis": "daugiklį", "dalinys": "dalinį", "daliklis": "daliklį"}[n] + "?", k[0].upper() + k[1:] + ". Pvz.: " + p + "."])
+    for v, sk, r in _tb(s, "Veiksmų pavadinimai"):
+        name, ex = v.split(": ", 1)
+        c.append(["Kaip vadinasi " + name.replace("sudėtis", "sudėties").replace("atimtis", "atimties").replace("daugyba", "daugybos").replace("dalyba", "dalybos") + " rezultatas?", r[0].upper() + r[1:] + ". " + ex + ": " + sk + " = " + r + "."])
+    c.append(["Kurie veiksmai atliekami pirmiausia?", "Daugyba ir dalyba, paskui – sudėtis ir atimtis: 14 + 5 · 9 = 14 + 45 = 59."])
+    return c
+
+MAKERS = {"hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+
+def apply(subj):
+    k = subj["key"]
+    if k in MAKERS:
+        subj["cards"] = MAKERS[k](subj)
+    b = BADGE.get(k, {})
+    for t in subj["topics"]:
+        if t["id"] in b:
+            t["bn"] = b[t["id"]]

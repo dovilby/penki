@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=10">
+<link rel="stylesheet" href="../assets/engine.css?v=12">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=10"></script>
+<script src="../assets/site.js?v=12"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=10"></script>
+<script src="../assets/core.js?v=12"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=10"></script>
+<script src="../assets/engine.js?v=12"></script>
 </body>
 </html>
 """
@@ -89,12 +89,13 @@ def LINE(q,items,w="",alt=None):
 import os, hashlib
 def write(path, subj):
     import openkp; openkp.apply(subj)
+    import cards; cards.apply(subj)
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
     os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
     name=os.path.basename(path).replace(".html","")
-    folder=os.path.basename(os.path.dirname(path)); os.makedirs("/home/claude/build/out_"+folder,exist_ok=True)
+    folder=os.path.basename(os.path.dirname(path)); os.makedirs("./build/out_"+folder,exist_ok=True)
     subj["dl"]=name
-    json.dump({"title":subj["title"],"answers":answers}, open("/home/claude/build/out_"+folder+"/"+name+".answers.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"title":subj["title"],"answers":answers}, open("./build/out_"+folder+"/"+name+".answers.json", "w", encoding="utf-8"), ensure_ascii=False)
     js='(window.SUBJS=window.SUBJS||{})['+json.dumps(subj["key"])+']='+json.dumps(subj, ensure_ascii=False)+';\n'
     open(os.path.dirname(path)+"/data/"+name+".js","w",encoding="utf-8").write(js)
     ats='(window.ATS=window.ATS||{})['+json.dumps(subj["key"])+']='+json.dumps(answers, ensure_ascii=False)+';\n'

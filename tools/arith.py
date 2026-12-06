@@ -5,7 +5,7 @@ def ev(a,op,b):
     if op==':' and b==0: return None
     return a+b if op=='+' else a-b if op=='−' else a*b if op=='·' else a/b
 bad=0;n=0
-files=glob.glob('/home/claude/site/*/*.html')+glob.glob('out_*/*.json')
+files=glob.glob('./site*/*/data/*.js')+glob.glob('out_*/*.json')
 for f in files:
     txt=open(f,encoding='utf-8').read()
     for m in pat.finditer(txt):
