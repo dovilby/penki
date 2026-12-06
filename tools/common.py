@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=29">
+<link rel="stylesheet" href="../assets/engine.css?v=30">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=29"></script>
+<script src="../assets/site.js?v=30"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=29"></script>
+<script src="../assets/core.js?v=30"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=29"></script>
+<script src="../assets/engine.js?v=30"></script>
 </body>
 </html>
 """
@@ -112,10 +112,29 @@ def stabilize(subj):
     sig=json.dumps([[t["id"],[q["kid"] for q in t["q"]],[q["kid"] for q in t.get("h",[])]] for t in subj["topics"]])
     subj["kv"]=hashlib.sha1(sig.encode()).hexdigest()[:10]
 
+
+import re as _re_k
+_KRX=_re_k.compile(r"\b([Vv])ainik(uot|av|uojam)([a-ząčęėįšųūž]*)\b(?!\s*\(karūn)")
+_KSKIP={"key","id","kid","kv","dl","tts","grade","fig","img","map","k","ref"}
+def karun(o,parent=None):
+    """Prie kiekvieno žodžio „vainikuotas / vainikavimas“ prideda skliaustuose „karūnuotas / karūnavimas“."""
+    if isinstance(o,str):
+        return _KRX.sub(lambda m:m.group(0)+" (karūn"+m.group(2)+m.group(3)+")",o)
+    if isinstance(o,list):
+        return [karun(x,parent) for x in o]
+    if isinstance(o,dict):
+        out={}
+        for k,v in o.items():
+            if k in _KSKIP or (k=="a" and o.get("k")=="in"): out[k]=v
+            else: out[k]=karun(v,o)
+        return out
+    return o
+
 def write(path, subj):
     import openkp; openkp.apply(subj)
     import cards; cards.apply(subj)
     stabilize(subj)
+    subj.update(karun(subj))
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
     os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
     name=os.path.basename(path).replace(".html","")
