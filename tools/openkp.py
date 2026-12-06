@@ -35,15 +35,15 @@ OPEN = {
 "Kodėl Lietuvai buvo naudinga kviesti šių profesijų žmones?":
  ("Ką atvykę amatininkai ir pirkliai atnešė į Lietuvą?", ["Atnešė žinių ir įgūdžių","Augo miestai, amatai ir prekyba","Stiprėjo valstybė"]),
 "Kodėl Gedimino laiškai ypač svarbūs Vilniaus istorijai?":
- ("Kuriais metais ir kas pirmą kartą paminėta laiškuose?", ["1323 m. laiškuose pirmą kartą paminėtas Vilnius","Tai seniausias rašytinis Vilniaus paminėjimas"]),
+ ("Kuriais metais ir kas pirmą kartą paminėta laiškuose? Ką Gediminas padarė Vilniui?", ["1323 m. Gedimino laiške pirmą kartą paminėtas Vilnius","Gediminas paskelbė Vilnių sostine (išgarsino Europoje)"]),
 "Kaip buvo sukurta Lietuvos valstybė?":
- ("Prisimink: kas? kada? kaip? kodėl?", ["Apie 1240 m. Mindaugas suvienijo lietuvių kunigaikščius","Kaip: įtikino, nugalėjo ar papirko dovanomis","Kodėl: Lietuvą puldinėjo kalavijuočiai ir kryžiuočiai"]),
+ ("Prisimink: kas? kada? kaip? kodėl?", ["Apie 1240 m. Mindaugas suvienijo lietuvių žemes","Kaip: vienus įtikino žodžiais ar dovanomis, prieš kitus kovojo","Kodėl: grėsė kalavijuočiai ir kryžiuočiai"]),
 "Kodėl Mindaugui buvo svarbu tapti vainikuotu karaliumi?":
- ("Ką karūna davė valdovui ir valstybei?", ["Karūna įtvirtino jo valdžią","Prilygino jį kitiems Europos valdovams","Krikščioniška karalystė gavo popiežiaus paramą"]),
+ ("Ką karūna davė valdovui ir valstybei?", ["Įtvirtinti savo valdžią","Prilygti kitiems Europos valdovams (popiežiaus parama)","Lietuva tapo pripažinta Europoje"]),
 "Kodėl krikštas buvo naudingas Lietuvai? Nurodyk dvi priežastis.":
- ("Pagalvok apie kryžiuočius ir apie Vakarų Europą.", ["Kryžiuočiai nebegalėjo teisintis, kad puola pagonis","Lietuva priartėjo prie Vakarų Europos: plito raštas, kūrėsi mokyklos"]),
+ ("Pagalvok apie kryžiuočius ir apie Vakarų Europą.", ["Kryžiuočiai nebegalėjo nevaržomai pulti krikščioniškos šalies","Sąjungininkė Lenkija arba plito raštas, mokyklos, prekyba"]),
 "Kodėl Vytautas vadinamas Didžiuoju?":
- ("Kokia buvo Lietuva jo laikais? Kokį mūšį laimėjo?", ["Lietuva tapo viena didžiausių ir galingiausių Europos valstybių","Laimėtas Žalgirio mūšis","Augo miestai, amatai ir prekyba"]),
+ ("Kokia buvo Lietuva jo laikais? Kokį mūšį laimėjo?", ["Lietuva tapo viena didžiausių ir galingiausių Europos valstybių","Žalgirio mūšyje įveikti kryžiuočiai","Taika: augo miestai, amatai, prekyba, mokyklos"]),
 "Kuo mums svarbi pergalė Žalgirio mūšyje?":
  ("Kas nutiko kryžiuočių galybei? Kada minime pergalę?", ["Sutriuškinta kryžiuočių galybė","Užkirstas kelias Lietuvos naikinimui","Pergalę minime liepos 15-ąją"]),
 "Palygink Gediminą ir Vytautą Didįjį: ką kiekvienas nuveikė Lietuvai?":
@@ -66,6 +66,10 @@ OPEN = {
  ("Kas kartojasi 5 kartus po 9? Kas yra 14?", ["Uždavinyje yra 14 ir 5 kartus po 9","Užduotas klausimas „kiek iš viso?“","Atsakymas 59"]),
 "Sugalvok savo uždavinį, kurį sprendžiant reikia dviejų veiksmų. Užrašyk sprendimą vienu reiškiniu.":
  ("Pvz., nupirkai kelis vienodus daiktus ir dar kažką.", ["Uždavinyje reikia dviejų veiksmų","Sprendimas užrašytas vienu reiškiniu","Teisingai apskaičiuota ir parašytas atsakymas"]),
+"Kodėl Gediminas laikomas išmintingu valdovu?":
+ ("Ką Gediminas suprato apie valstybę? Ką jis darė?", ["Suprato, kad tautą išgelbės stipri valstybė","Taikiai sugyveno įvairių tikėjimų ir tautų žmonės","Sąjunga su Lenkija arba kvietė amatininkus ir pirklius"]),
+"Kodėl Lietuvai buvo naudinga, kad ją ilgai valdė Gediminaičių dinastija?":
+ ("Kuo savas valdovas geresnis už svetimą? Kaip giminė išgarsėjo?", ["Savas valdovas rūpinosi tėvyne ir žmonėmis","Giminė susigiminiavo su kitų šalių valdovais, tapo žinoma Europoje"]),
 }
 def apply(subj):
     n=0
