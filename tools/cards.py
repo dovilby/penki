@@ -12,7 +12,7 @@ def _plain(s):
     return re.sub(r"<[^>]+>", "", s)
 
 BADGE = {
-    "hist5-iii-v2": {"datos": "Datų žinovas", "asmenybes": "Valdovų pažinėjas", "savokos": "Sąvokų meistras",
+    "hist5-iii-v2": {"datos": "Datų žinovas", "asmenybes": "Valdovų žinovas", "savokos": "Sąvokų meistras",
                      "priezastys": "Priežasčių detektyvas", "paaiskink": "Istorijos pasakotojas", "zemelapis": "Žemėlapio skaitytojas"},
     "lt5-fonetika-v2": {"balsiai": "Balsių žinovas", "eia": "e ir ia meistras", "priebalsiai": "Priebalsių žinovas",
                         "minksti": "Minkštumo meistras", "dvibalsiai": "Dvibalsių žinovas", "misrieji": "Dvigarsių meistras"},
@@ -52,7 +52,7 @@ def hist(s):
     for t, m in _tb(s, "Sąvokos"):
         c.append(["Ką reiškia „" + t + "“?", m[0].upper() + m[1:] + "."])
     c += [["Vytis", "Šarvuotas raitelis su kalaviju ir skydu – Lietuvos herbas."],
-          ["Gediminaičių stulpai", "Ženklas, primenantis vartus ar stulpus."],
+          ["Gediminaičių stulpai", "Gediminaičių dinastijos herbas."],
           ["Jogailaičių kryžius", "Dvigubas kryžius."],
           ["Kokią šventę minime liepos 6 d.?", "Valstybės dieną."],
           ["Ką minime liepos 15 d.?", "Žalgirio mūšio dieną."]]
@@ -77,12 +77,12 @@ def lt(s):
          ["Užpakalinės eilės balsiai", "a, ą, o, u, ų, ū"],
          ["Priešdėlis pri- rašomas su i ar su y?", "Visada su i: prisiminti, pridėjo."],
          ["Ką rašome lietuviško žodžio šaknyje: e ar ia?", "e: medis, kelias."],
-         ["Kur rašome ia?", "Sudurtiniuose žodžiuose (rugiagėlė), priesagose (aukščiausias), tarptautinėse priesagose (transliacija), nelietuviškuose žodžiuose (pliažas)."],
+         ["Kur rašome ia?", "Tarp sudurtinio žodžio dalių (rugiagėlė), priesagose, prieš kurias t, d virsta č, dž (aukščiausias, posėdžiauti), tarptautinėse nepatikrinamose priesagose (transliacija), kai kuriuose nelietuviškos kilmės žodžiuose (pliažas)."],
          ["Kokius žodžius su e reikia įsiminti?", "vienetas, šešetas, keletas; bet, beje, ne, nes"],
          ["Šaknyje rašome iau ar eu?", "iau: džiaugtis, paliaubos."]]
     for a, b in zip(sk, du):
         c.append(["Kokia skardžiojo priebalsio " + a + " dusli pora?", b])
-    c += [["Kurie priebalsiai neturi poros?", "v, j, l, m, n, r ir f"],
+    c += [["Kurie priebalsiai neturi poros?", "Pusbalsiai v, j, l, m, n, r (jie tariami skardžiai) ir f."],
           ["Kas yra supanašėjimas?", "Prieš duslųjį tariame dusliai (dirbti → [dirpti]), prieš skardųjį – skardžiai (lipdavo → [libdavo])."],
           ["Kas yra susiliejimas?", "Du vienodi priebalsiai tariami kaip vienas, bet rašome abu: perrašyti, užžėlė, iššovė, pusseserė."],
           ["Prieš kurias raides rašome minkštumo ženklą i?", "Prieš a, ą, u, ū, ų, o: siūlas."],
@@ -92,7 +92,7 @@ def lt(s):
           ["Sudėtiniai dvibalsiai", "au, ai, ei, ui – tariami kaip du garsai."],
           ["Sutaptiniai dvibalsiai", "uo, ie – tariami kaip vienas garsas."],
           ["Kas yra mišrusis dvigarsis?", "Balsis a, e, i, u + l, m, n, r viename skiemenyje: kal-ba (bet ve-ria)."],
-          ["Kokie i, u mišriuosiuose dvigarsiuose?", "Dažniausiai trumpi: vilkas, šimtas, kurmis. Išimtys: žvyrduobė, dūmtraukis, žemyn, aukštyn."]]
+          ["Kokie i, u mišriuosiuose dvigarsiuose?", "Visada trumpi: vilkas, šimtas, kurmis. Antrinės kilmės dvigarsiai rašomi su y, ū: žvyrduobė, dūmtraukis, žemyn, aukštyn."]]
     c += [["Abejoji: i ar y, u ar ū? Kaip pasitikrinti?", "Aiškiai ištark arba rask žodį, kuriame garsas kirčiuotas: pìlį, gývas."],
           ["Abejoji: b ar p, g ar k? Kaip pasitikrinti?", "Rask žodį, kuriame po priebalsio eina balsis: dirba, bėga."],
           ["Abejoji: s ar š prieš č? Kaip pasitikrinti?", "Rask žodį su t: rūpesčiai – rūpestis."],
@@ -106,8 +106,8 @@ def m5(s):
          ["Kaip netaisyklingąją trupmeną paversti mišriuoju skaičiumi?", "Skaitiklį dalijame iš vardiklio: {37/15} = {2 7/15} (37 dalijant iš 15 gaunama 2 ir liekana 7)."],
          ["Kaip mišrųjį skaičių paversti netaisyklingąja trupmena?", "Sveikoji dalis · vardiklis + skaitiklis: {3 3/8} = {27/8} (3 · 8 + 3 = 27)."],
          ["Kaip suprastinti trupmeną?", "Skaitiklį ir vardiklį dalijame iš to paties skaičiaus: {16/52} = {4/13}."],
-         ["Kas yra mažiausias bendras vardiklis?", "Mažiausias skaičius, kuris dalijasi iš abiejų vardiklių. MBK(4, 6) = 12."],
-         ["Kaip sudėti ar atimti trupmenas su skirtingais vardikliais?", "1) Randame mažiausią bendrą vardiklį. 2) Subendravardikliname. 3) Sudedame arba atimame skaitiklius. 4) Suprastiname ir išskiriame sveikąją dalį."],
+         ["Kas yra mažiausias bendrasis vardiklis?", "Mažiausias skaičius, kuris dalijasi iš abiejų vardiklių. MBK(4, 6) = 12."],
+         ["Kaip sudėti ar atimti trupmenas su skirtingais vardikliais?", "1) Randame mažiausią bendrąjį vardiklį. 2) Subendravardikliname. 3) Sudedame arba atimame skaitiklius. 4) Suprastiname ir išskiriame sveikąją dalį."],
          ["Kaip sudėti mišriuosius skaičius?", "Atskirai sveikąsias dalis ir atskirai trupmenas: {1 1/4} + {2 1/3} = {3 7/12}."],
          ["Ką daryti, jei atimant trupmeninės dalies neužtenka?", "Vieną vienetą paverčiame trupmena: {5 3/12} = {4 15/12}."],
          ["Kaip atimti mišrųjį skaičių iš sveiko skaičiaus?", "Sveikąjį skaičių užrašome mišriuoju: 6 − {1 2/3} = {5 3/3} − {1 2/3} = {4 1/3}."],
@@ -147,7 +147,31 @@ def lt3(s):
 
 MAKERS = {"lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
+SUM = {
+    "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
+                     ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
+    "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
+    "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
+    "en5-nicholas-v2": None, "mat3-reiskiniai": None, "lt3-esamasis": None,
+}
+def summary(subj):
+    cfg = SUM.get(subj["key"], None)
+    if cfg is None:
+        return [{k: v for k, v in m.items() if k in ("h", "li", "tb", "th")} for m in subj["memo"]]
+    out = []
+    for pre, sel in cfg:
+        m = [x for x in subj["memo"] if x["h"].startswith(pre)]
+        assert m, pre
+        m = m[0]; d = {"h": m["h"]}
+        if m.get("tb"):
+            d["tb"] = m["tb"] if not isinstance(sel, int) else m["tb"][:sel]; d["th"] = m.get("th", False)
+        if m.get("li"):
+            d["li"] = m["li"] if not isinstance(sel, list) else [m["li"][i] for i in sel]
+        out.append(d)
+    return out
+
 def apply(subj):
+    subj["sum"] = summary(subj)
     k = subj["key"]
     if k in MAKERS:
         subj["cards"] = MAKERS[k](subj)
