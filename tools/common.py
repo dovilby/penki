@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=26">
+<link rel="stylesheet" href="../assets/engine.css?v=28">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=26"></script>
+<script src="../assets/site.js?v=28"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=26"></script>
+<script src="../assets/core.js?v=28"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=26"></script>
+<script src="../assets/engine.js?v=28"></script>
 </body>
 </html>
 """
@@ -87,10 +87,22 @@ def LINE(q,items,w="",alt=None):
     return dict(k="line",q=q,items=items,w=w,**({"alt":alt} if alt else {}))
 
 import os, hashlib
+def _autow(t):
+    """Jungimo ir rūšiavimo užduotims be paaiškinimo – parodomos teisingos poros ar grupės."""
+    if t.get("w"): return
+    if t.get("k")=="match" and t.get("p"): t["w"]="Teisingos poros: "+"; ".join(f"{a} → {b}" for a,b in t["p"])+"."
+    elif t.get("k")=="sort" and t.get("g") and t.get("items"):
+        w="; ".join(f"{g}: "+", ".join(w for w,gi in t["items"] if gi==i) for i,g in enumerate(t["g"]))+"."
+        t["w"]=w[:1].upper()+w[1:]
+
 def stabilize(subj):
     """Kiekviena užduotis gauna pastovų numerį (kid), kad išėmus ar pakeitus kitas užduotis vaiko pažanga neprisirištų prie kito klausimo."""
     import hashlib
     drop=subj.pop("_drop",{}); rekey=subj.pop("_rekey",{})
+    for t in subj["topics"]:
+        for q in t["q"]+t.get("h",[]):
+            _autow(q)
+            if q.get("alt"): _autow(q["alt"])
     for t in subj["topics"]:
         for part,lst in (("q",t["q"]),("h",t.get("h",[]))):
             for i,q in enumerate(lst): q.setdefault("kid",i)
