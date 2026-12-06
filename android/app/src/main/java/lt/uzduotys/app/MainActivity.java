@@ -16,6 +16,7 @@ import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
 import android.print.PrintManager;
+import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.URLUtil;
 import android.webkit.WebChromeClient;
@@ -25,6 +26,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+
+import java.util.Locale;
 
 /**
  * Programėlė – tik „langas“ į svetainę. Užduotys atsinaujina pačios svetainėje,
@@ -44,6 +47,10 @@ public class MainActivity extends Activity {
 
     private WebView web;
 
+    /* Tarimas (anglų kalba): WebView neturi naršyklės balso, todėl naudojamas telefono balso variklis. */
+    private TextToSpeech tts;
+    private volatile boolean ttsFailed = false;
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -61,6 +68,13 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " UzduotysApp/" + BuildConfig.VERSION_NAME);
+
+        tts = new TextToSpeech(this, status -> {
+            if (status != TextToSpeech.SUCCESS) { ttsFailed = true; return; }
+            int r = tts.setLanguage(Locale.UK);
+            if (r < 0) r = tts.setLanguage(Locale.US);
+            if (r < 0) ttsFailed = true;
+        });
 
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
         web.setWebViewClient(new Client());
@@ -223,7 +237,34 @@ public class MainActivity extends Activity {
         Toast.makeText(this, text, Toast.LENGTH_LONG).show();
     }
 
+    @Override
+    protected void onDestroy() {
+        if (tts != null) { tts.stop(); tts.shutdown(); }
+        super.onDestroy();
+    }
+
     private class Bridge {
+        @JavascriptInterface
+        public boolean canSpeak() {
+            return tts != null && !ttsFailed;
+        }
+
+        @JavascriptInterface
+        public void speak(String text, String lang, float rate) {
+            if (tts == null || ttsFailed || text == null) return;
+            try {
+                Locale loc = "en-US".equals(lang) ? Locale.US : Locale.UK;
+                if (tts.setLanguage(loc) < 0) tts.setLanguage(Locale.US);
+                tts.setSpeechRate(rate > 0 ? rate : 0.85f);
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "uzd");
+            } catch (Exception ignored) { }
+        }
+
+        @JavascriptInterface
+        public void stopSpeaking() {
+            if (tts != null) tts.stop();
+        }
+
         @JavascriptInterface
         public void print(String title) {
             runOnUiThread(() -> doPrint(title));
