@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=31">
+<link rel="stylesheet" href="../assets/engine.css?v=33">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=31"></script>
+<script src="../assets/site.js?v=33"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=31"></script>
+<script src="../assets/core.js?v=33"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=31"></script>
+<script src="../assets/engine.js?v=33"></script>
 </body>
 </html>
 """
@@ -105,7 +105,10 @@ def stabilize(subj):
             if q.get("alt"): _autow(q["alt"])
     for t in subj["topics"]:
         for part,lst in (("q",t["q"]),("h",t.get("h",[]))):
-            for i,q in enumerate(lst): q.setdefault("kid",i)
+            c=0
+            for q in lst:
+                if "kid" in q: continue
+                q["kid"]=c; c+=1
             tag=t["id"]+(":h" if part=="h" else "")
             for i in rekey.get(tag,[]): lst[i]["kid"]=str(lst[i]["kid"])+"r"
             for i in sorted(drop.get(tag,[]),reverse=True): lst.pop(i)
