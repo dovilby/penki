@@ -1,0 +1,77 @@
+"""Atvirų klausimų užuominos ir svarbiausios mintys (vaikas pažymi, ką parašė)."""
+OPEN = {
+"Kaip patikrinsi, ar žodyje „rūkas“ rašyti u ar ū? Paaiškink savais žodžiais.":
+ ("Kaip tariamas garsas – ilgai ar trumpai? Ar jis kirčiuotas?", ["Aiškiai ištariu žodį (rū-kas)","Garsas kirčiuotas ir ilgas","Todėl rašau ū"]),
+"Sugalvok sakinį, kuriame būtų žodžiai „lyja“ ir „lijo“. Paaiškink, kodėl jie rašomi skirtingai.":
+ ("Ištark abu žodžius: kuriame garsas ilgas, kuriame trumpas?", ["Sakinyje yra abu žodžiai: lyja ir lijo","Lyja – tariame ilgai, todėl y","Lijo – tariame trumpai, todėl i"]),
+"Kodėl žodis „rugiagėlė“ rašomas su ia?":
+ ("Iš kokių dviejų žodžių sudarytas šis žodis?", ["Tai sudurtinis žodis (rugys + gėlė)","Tarp sudurtinio žodžio dalių rašome ia"]),
+"Kodėl „ledas“ rašome su e, o „Aliaska“ – su ia?":
+ ("Kuris žodis lietuviškas, o kuris atėjęs iš kitos kalbos?", ["Ledas – lietuviškas žodis, šaknyje rašome e","Aliaska – nelietuviškos kilmės žodis, rašome ia"]),
+"Kas yra supanašėjimas? Pateik pavyzdį ir tikrinamąjį žodį.":
+ ("Pagalvok apie žodį dirbti: ką girdime ir ką rašome?", ["Priebalsis tariamas panašiai į šalia esantį","Yra pavyzdys (pvz., dirbti – tariame [p])","Yra tikrinamasis žodis (pvz., dirba)"]),
+"Kodėl žodį „pusseserė“ rašome su dviem s?":
+ ("Iš kokių dalių sudarytas žodis?", ["Tai susiliejimas: pus(ė) + seserė","Tariame vieną s, bet rašome abu"]),
+"Kada rašome j, nors girdime i? Pateik pavyzdį.":
+ ("Prisimink trumpąjį vietininką: pievoje → ...", ["Sutrumpinto vietininko gale","Yra pavyzdys (pievoj, kėdėj)"]),
+"Kodėl „joja“ rašome be minkštumo ženklo, o „važiuoja“ – su juo?":
+ ("Ar priebalsis j visada minkštas?", ["Po j minkštumo ženklo nerašome, nes j visada minkštas","Važiuoja: ž prieš uo minkštas, todėl rašome i"]),
+"Kodėl žodyje „paima“ nėra dvibalsio, o žodyje „laimė“ yra?":
+ ("Suskiemenuok abu žodžius.", ["Pa-i-ma: a ir i skirtinguose skiemenyse","Lai-mė: a ir i viename skiemenyje – dvibalsis ai"]),
+"Kodėl „žvyrduobė“ rašoma su y, nors yr yra viename skiemenyje?":
+ ("Iš kokių dviejų žodžių sudarytas šis žodis?", ["Tai sudurtinis žodis: žvyras + duobė","Toks dvigarsis išlaiko y (kaip žodyje žvyras)"]),
+"Kodėl „vyras“ rašome su y, o „virti“ – su i?":
+ ("Suskiemenuok abu žodžius: kur yra mišrusis dvigarsis?", ["Vy-ras: r kitame skiemenyje, girdime ilgą y","Vir-ti: ir viename skiemenyje – mišriojo dvigarsio i trumpas"]),
+"Parašyk 3 sakinius angliškai apie savo vakar dieną Past Simple laiku. Panaudok went, came ir said.":
+ ("Pradėk nuo Yesterday I ...", ["Parašyti 3 sakiniai","Panaudoti went, came ir said","Sakiniai prasideda didžiąja raide"]),
+"What would you give to someone? Parašyk 2 sakinius angliškai: kam ir ką padovanotum.":
+ ("Pradėk nuo I would give ...", ["Parašyti 2 sakiniai angliškai","Pasakyta, kam padovanotum","Pasakyta, ką padovanotum"]),
+"Kodėl žmonės paprašė Mikalojaus tapti vyskupu? Atsakyk angliškai 1–2 sakiniais.":
+ ("Koks žmogus buvo Mikalojus? (good, kind)", ["Atsakymas angliškai","Parašyta, kad jis buvo geras (good, kind)","Paminėta: asked him to be their bishop"]),
+"Kuo panašūs ir kuo skiriasi Mindaugas ir Vytautas Didysis?":
+ ("Kas buvo vainikuotas karaliumi, o kas laimėjo Žalgirio mūšį?", ["Panašumas: abu – stiprūs Lietuvos valdovai","Mindaugas vainikuotas karaliumi","Vytautas karūnos nesulaukė, bet laimėjo Žalgirio mūšį"]),
+"Kodėl Vytis svarbus ir šiandien?":
+ ("Kur šiandien matome Vytį?", ["Vytis – Lietuvos herbas ir šiandien","Jis primena mūsų istoriją ir valdovus"]),
+"Kodėl Lietuvai buvo naudinga kviesti šių profesijų žmones?":
+ ("Ką atvykę amatininkai ir pirkliai atnešė į Lietuvą?", ["Atnešė žinių ir įgūdžių","Augo miestai, amatai ir prekyba","Stiprėjo valstybė"]),
+"Kodėl Gedimino laiškai ypač svarbūs Vilniaus istorijai?":
+ ("Kuriais metais ir kas pirmą kartą paminėta laiškuose?", ["1323 m. laiškuose pirmą kartą paminėtas Vilnius","Tai seniausias rašytinis Vilniaus paminėjimas"]),
+"Kaip buvo sukurta Lietuvos valstybė?":
+ ("Prisimink: kas? kada? kaip? kodėl?", ["Apie 1240 m. Mindaugas suvienijo lietuvių kunigaikščius","Kaip: įtikino, nugalėjo ar papirko dovanomis","Kodėl: Lietuvą puldinėjo kalavijuočiai ir kryžiuočiai"]),
+"Kodėl Mindaugui buvo svarbu tapti vainikuotu karaliumi?":
+ ("Ką karūna davė valdovui ir valstybei?", ["Karūna įtvirtino jo valdžią","Prilygino jį kitiems Europos valdovams","Krikščioniška karalystė gavo popiežiaus paramą"]),
+"Kodėl krikštas buvo naudingas Lietuvai? Nurodyk dvi priežastis.":
+ ("Pagalvok apie kryžiuočius ir apie Vakarų Europą.", ["Kryžiuočiai nebegalėjo teisintis, kad puola pagonis","Lietuva priartėjo prie Vakarų Europos: plito raštas, kūrėsi mokyklos"]),
+"Kodėl Vytautas vadinamas Didžiuoju?":
+ ("Kokia buvo Lietuva jo laikais? Kokį mūšį laimėjo?", ["Lietuva tapo viena didžiausių ir galingiausių Europos valstybių","Laimėtas Žalgirio mūšis","Augo miestai, amatai ir prekyba"]),
+"Kuo mums svarbi pergalė Žalgirio mūšyje?":
+ ("Kas nutiko kryžiuočių galybei? Kada minime pergalę?", ["Sutriuškinta kryžiuočių galybė","Užkirstas kelias Lietuvos naikinimui","Pergalę minime liepos 15-ąją"]),
+"Palygink Gediminą ir Vytautą Didįjį: ką kiekvienas nuveikė Lietuvai?":
+ ("Gediminas – laiškai; Vytautas – mūšis.", ["Gediminas kvietė amatininkus ir pirklius","Jo laiškuose paminėtas Vilnius","Vytautas laimėjo Žalgirio mūšį, Lietuva tapo viena didžiausių Europos valstybių"]),
+"Kas galėjo nutikti, jei Lietuva nebūtų pasikrikštijusi?":
+ ("Kuo teisinosi kryžiuočiai, puldami Lietuvą?", ["Kryžiuočiai būtų toliau puldinėję Lietuvą","Teisindamiesi, kad puola pagonis"]),
+"Paaiškink, kaip apskaičiuotum reiškinio 5 870 + d reikšmę, kai d = 2 095.":
+ ("Ką įrašysi vietoj raidės d?", ["Vietoj d įrašau 2 095","Sudedu: 5 870 + 2 095","Atsakymas 7 965"]),
+"Miuziklą žiūrėjo 655 mokiniai, o lėlių teatrą – a mokinių mažiau. Sugalvok triženklį skaičių a, mažesnį už 500, ir išspręsk uždavinį.":
+ ("Triženklis skaičius – nuo 100 iki 999. Kuris veiksmas: „mažiau“?", ["Pasirinktas triženklis a, mažesnis už 500","Sprendimas: 655 − a","Teisingai apskaičiuota ir parašytas atsakymas"]),
+"Paaiškink, kaip rasi lygties x + 14 = 61 sprendinį.":
+ ("x – nežinomas dėmuo. Kaip randamas nežinomas dėmuo?", ["Iš sumos 61 atimu žinomą dėmenį 14","x = 47","Patikrinu: 47 + 14 = 61"]),
+"Kuo skiriasi nežinomo turinio ir nežinomo atėminio radimas?":
+ ("Turinys – iš kurio atimame. Atėminys – kurį atimame.", ["Turinį randame: skirtumas + atėminys","Atėminį randame: turinys − skirtumas"]),
+"Sugalvok uždavinį, kurį sprendžiant reikia rasti nežinomą atėminį. Išspręsk jį.":
+ ("Pvz., turėjai pinigų, kažką nusipirkai, kiek liko – žinai. Kiek kainavo?", ["Sugalvotas uždavinys su nežinomu atėminiu","Užrašyta lygtis (pvz., 50 − x = 18)","Teisingai rastas x ir parašytas atsakymas"]),
+"Kaip patikrinsi, ar teisingai išsprendei lygtį 20 : x = 5?":
+ ("Ką darome su rastu skaičiumi tikrindami?", ["Vietoj x įrašau rastą skaičių (4)","20 : 4 = 5 – lygybė teisinga"]),
+"Sugalvok uždavinį, kurį galima išspręsti reiškiniu 14 + 5 · 9.":
+ ("Kas kartojasi 5 kartus po 9? Kas yra 14?", ["Uždavinyje yra 14 ir 5 kartus po 9","Užduotas klausimas „kiek iš viso?“","Atsakymas 59"]),
+"Sugalvok savo uždavinį, kurį sprendžiant reikia dviejų veiksmų. Užrašyk sprendimą vienu reiškiniu.":
+ ("Pvz., nupirkai kelis vienodus daiktus ir dar kažką.", ["Uždavinyje reikia dviejų veiksmų","Sprendimas užrašytas vienu reiškiniu","Teisingai apskaičiuota ir parašytas atsakymas"]),
+}
+def apply(subj):
+    n=0
+    for t in subj["topics"]:
+        for q in t["q"]+t.get("h",[]):
+            if q.get("k")=="open":
+                if q["q"] not in OPEN: raise SystemExit("NO KP: "+q["q"])
+                q["hint"],q["kp"]=OPEN[q["q"]]; n+=1
+    return n
