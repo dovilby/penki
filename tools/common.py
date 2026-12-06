@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=35">
+<link rel="stylesheet" href="../assets/engine.css?v=36">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=35"></script>
+<script src="../assets/site.js?v=36"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=35"></script>
+<script src="../assets/core.js?v=36"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=35"></script>
+<script src="../assets/engine.js?v=36"></script>
 </body>
 </html>
 """
