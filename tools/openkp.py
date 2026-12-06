@@ -81,6 +81,22 @@ OPEN = {
 "Sugalvok po sakinį su žodžiais „randa“ ir „rado“. Kuo jie skiriasi?":
  ("Pradėk: Šiandien ... randa ... Vakar ... rado ...", ["Yra sakinys su žodžiu randa","Yra sakinys su žodžiu rado","Paaiškinta: randa – dabar, rado – anksčiau"]),
 }
+OPEN.update({
+"Kodėl augalo ląstelė, palyginti su gyvūno ląstele, yra tvirtesnė ir sunkiau pažeidžiama?":
+ ("Kokią dalį turi augalo ląstelė, bet neturi gyvūno ląstelė?", ["Augalo ląstelė turi ląstelės sienelę","Sienelė saugo nuo pažeidimų ir suteikia formą","Gyvūno ląstelė sienelės neturi"]),
+"Kuo panašūs ir kuo skiriasi vienaląsčiai ir daugialąsčiai organizmai?":
+ ("Iš kiek ląstelių sudaryti vieni ir kiti? Kas atlieka darbus?", ["Panašumas: sudaryti iš ląstelių","Vienaląsčiai – viena ląstelė atlieka visus darbus","Daugialąsčiai – daug ląstelių, jos atlieka skirtingus darbus"]),
+"Kodėl ropliai gali gyventi dykumose, o varliagyviai – ne?":
+ ("Palygink jų odą ir kur jie veisiasi.", ["Roplių oda sausa, su raginiais žvynais","Ropliai veisiasi sausumoje","Varliagyvių oda drėgna, jie veisiasi tik vandenyje"]),
+"Kodėl prisitaikymo prie gyvenamosios aplinkos požymiai svarbūs ne tik vienam organizmui, bet ir visai rūšiai?":
+ ("Kas nutiktų rūšiai, jei organizmai neišgyventų?", ["Padeda išlikti ir susilaukti palikuonių","Rūšis neišnyksta","Požymiai perduodami iš kartos į kartą"]),
+"Kaip skirtingai žiemą išgyvena šaltakraujai ir šiltakraujai gyvūnai?":
+ ("Prisimink: sąstingis, riebalų sluoksnis, kailis, įmygis, migracija.", ["Šaltakraujai sustingsta (gyvybiniai procesai sulėtėja)","Šiltakraujai užsiaugina riebalų sluoksnį, sutankėja kailis ar plunksnos","Paminėtas įmygis arba paukščių migracija"]),
+"Paaiškink, kodėl rudenį pasodintos tulpės puikiai ištveria žiemos šalčius.":
+ ("Iš kokio krašto kilusios tulpės ir koks ten klimatas?", ["Tulpės kilusios iš Vidurinės Azijos","Ten vyrauja šaltos žiemos"]),
+"Pingvinai neskraido. Kokie požymiai leidžia juos laikyti paukščiais?":
+ ("Prisimink paukščių požymius: kūno danga, galūnės, kiaušiniai.", ["Kūną dengia plunksnos","Priekinės galūnės – sparnai","Deda kietu lukštu dengtus kiaušinius ir juos peri"]),
+})
 def apply(subj):
     n=0
     for t in subj["topics"]:

@@ -12,6 +12,7 @@ def _plain(s):
     return re.sub(r"<[^>]+>", "", s)
 
 BADGE = {
+    "gm5-lasteles": {"mikro": "Mikroskopo žinovas", "lastele": "Ląstelės tyrėjas", "skirt": "Gamintojų ir vartotojų žinovas", "vienal": "Mikroorganizmų žinovas", "stub": "Stuburinių žinovas", "prisit": "Prisitaikymo detektyvas", "ziema": "Žiemos žinovas", "augalai": "Augalų globėjas"},
     "hist5-iii-v2": {"datos": "Datų žinovas", "asmenybes": "Valdovų žinovas", "savokos": "Sąvokų meistras",
                      "priezastys": "Priežasčių detektyvas", "paaiskink": "Istorijos pasakotojas", "zemelapis": "Žemėlapio skaitytojas"},
     "lt5-fonetika-v2": {"balsiai": "Balsių žinovas", "eia": "e ir ia meistras", "priebalsiai": "Priebalsių žinovas",
@@ -145,14 +146,43 @@ def lt3(s):
         c.append(["Anksčiau – " + old + ". O dabar?", new])
     return c
 
-MAKERS = {"lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+def gm5(s):
+    c = []
+    T = [m for m in s["memo"] if m["h"] == "Augalo ląstelės dalys"][0]["tb"]
+    for d, w in T[1:]:
+        c.append(["Ką daro ląstelės dalis „" + d.lower() + "“?", w[0].upper() + w[1:] + "."])
+    S = [m for m in s["memo"] if m["h"] == "Stuburiniai gyvūnai"][0]["tb"]
+    for g, kv, kd, v in S[1:]:
+        c.append([g + ": kuo kvėpuoja?", kv[0].upper() + kv[1:] + "."])
+        c.append([g + ": kuo dengtas kūnas?", kd[0].upper() + kd[1:] + "."])
+        c.append([g + ": kaip veisiasi?", v[0].upper() + v[1:] + "."])
+    c += [["Kaip apskaičiuoti, kiek kartų padidintas atvaizdas?", "Sudauginti okuliaro ir objektyvo didinimą. Pvz., 10 · 40 = 400."],
+          ["Kas yra preparatas?", "Paruoštas pavyzdys, kurį apžiūrime pro mikroskopą."],
+          ["Kas yra fokusavimas?", "Ryškumo reguliavimas."],
+          ["Kurių dalių neturi gyvūno ląstelė?", "Sienelės, centrinės vakuolės ir chloroplastų."],
+          ["Kas yra gamintojai?", "Organizmai, kurie maisto medžiagų pasigamina patys – augalai."],
+          ["Kas yra vartotojai?", "Organizmai, kurie maisto medžiagų pasigaminti negali – gyvūnai ir grybai."],
+          ["Kas yra mikroorganizmai?", "Tik pro mikroskopą matomi organizmai."],
+          ["Pateik vienaląsčių pavyzdžių.", "Bakterijos, mielės, klumpelės, valkčiadumbliai."],
+          ["Daugialąsčių sandaros lygmenys", "Ląstelė → audinys → organas → organų sistema → organizmas."],
+          ["Kas yra virusai?", "Mikroorganizmai, mažesni net už bakterijas. Neturi ląstelės, dauginasi tik kitų organizmų ląstelėse."],
+          ["Kas yra prisitaikymas?", "Savybė, padedanti organizmui išgyventi įprastoje aplinkoje."],
+          ["Kurie gyvūnai yra šaltakraujai?", "Bestuburiai, žuvys, varliagyviai, ropliai."],
+          ["Kurie gyvūnai yra šiltakraujai?", "Paukščiai ir žinduoliai."],
+          ["Kas yra žiemos sąstingis?", "Būsena, kai gyvybiniai procesai labai sulėtėja ir organizmai tarsi apmiršta."],
+          ["Kas yra įmygis?", "Gyvūnų gyvybingumo sumažėjimas žiemą."],
+          ["Kas yra migracija?", "Aplinkos sąlygų kaitos nulemtas gyvūnų kėlimasis iš vienų vietų į kitas."],
+          ["Kas yra viena pagrindinių kambarinių augalų žūties priežasčių?", "Perlaistymas."]]
+    return c
+
+MAKERS = {"gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
 SUM = {
     "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
                      ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
-    "en5-nicholas-v2": None, "mat3-reiskiniai": None, "lt3-esamasis": None,
+    "en5-nicholas-v2": None, "mat3-reiskiniai": None, "gm5-lasteles": None, "lt3-esamasis": None,
 }
 def summary(subj):
     cfg = SUM.get(subj["key"], None)
