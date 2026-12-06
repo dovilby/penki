@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Kiekvienas GitHub Actions paleidimas duoda didesnį numerį – telefonas naują versiją įdiegia ant senos.
+def runNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer
+
+android {
+    namespace 'lt.uzduotys.app'
+    compileSdk 35
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 34
+        versionCode runNo
+        versionName "1." + runNo
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    flavorDimensions "klase"
+    productFlavors {
+        penki {
+            dimension "klase"
+            applicationId "lt.uzduotys.penki"
+            resValue "string", "app_name", "Užduotys 5"
+            resValue "color", "icon_bg", "#1d4f91"
+            buildConfigField "String", "START_URL", "\"https://dovilby.github.io/penki/\""
+            buildConfigField "String", "BAR_COLOR", "\"#1d4f91\""
+        }
+        trys {
+            dimension "klase"
+            applicationId "lt.uzduotys.trys"
+            resValue "string", "app_name", "Užduotys 3"
+            resValue "color", "icon_bg", "#5b2a86"
+            buildConfigField "String", "START_URL", "\"https://dovilby.github.io/trys/\""
+            buildConfigField "String", "BAR_COLOR", "\"#5b2a86\""
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("release.p12")
+            storeType "pkcs12"
+            storePassword "uzduotys-programele"
+            keyAlias "uzduotys"
+            keyPassword "uzduotys-programele"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
