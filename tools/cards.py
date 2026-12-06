@@ -42,7 +42,7 @@ def hist(s):
           ["Gedimino sūnūs", "Algirdas ir Kęstutis"],
           ["Algirdo sūnus", "Jogaila"],
           ["Kęstučio sūnus", "Vytautas Didysis"],
-          ["Kas vienas kitam buvo Jogaila ir Vytautas?", "Pusbroliai"],
+          ["Kuo vienas kitam buvo Jogaila ir Vytautas?", "Pusbroliai"],
           ["Iš kur valdė Algirdas? Nuo ko gynė?", "Iš Vilniaus; gynė nuo totorių ir Maskvos."],
           ["Iš kur valdė Kęstutis? Nuo ko gynė?", "Iš Trakų; gynė nuo kryžiuočių."],
           ["Jogailos žmona", "Jadvyga"],
@@ -52,9 +52,9 @@ def hist(s):
           ["Paskutinis Gediminaičių dinastijos valdovas", "Žygimantas Augustas (mirė 1572 m.)"]]
     for t, m in _tb(s, "Sąvokos"):
         c.append(["Ką reiškia „" + t + "“?", m[0].upper() + m[1:] + "."])
-    c += [["Vytis", "Šarvuotas raitelis su kalaviju ir skydu – Lietuvos herbas."],
-          ["Gediminaičių stulpai", "Gediminaičių dinastijos herbas."],
-          ["Jogailaičių kryžius", "Dvigubas auksinis kryžius mėlyname lauke – Jogailaičių dinastijos herbas, vienas iš Lietuvos valstybės simbolių."],
+    c += [["Vytis", "Lietuvos herbas, kuriame vaizduojamas šarvuotas raitelis su kalaviju ir skydu."],
+          ["Gediminaičių stulpai", "Gediminaičių dinastijos ženklas."],
+          ["Jogailaičių kryžius", "Dvigubas kryžius – Jogailos herbas, vienas iš svarbių Lietuvai simbolių."],
           ["Kokią šventę minime liepos 6 d.?", "Valstybės dieną."],
           ["Ką minime liepos 15 d.?", "Žalgirio mūšio dieną."]]
     return c
@@ -179,7 +179,7 @@ MAKERS = {"gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-n
 
 SUM = {
     "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
-                     ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
+                     ("Sąvokos", 9), ("Simboliai", None), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
     "en5-nicholas-v2": None, "mat3-reiskiniai": None, "gm5-lasteles": None, "lt3-esamasis": None,
