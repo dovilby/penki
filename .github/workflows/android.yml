@@ -1,0 +1,72 @@
+name: Android programėlė
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasirašymo raktas
+        id: key
+        env:
+          APP_SIGNING_SEED: ${{ secrets.APP_SIGNING_SEED }}
+        run: |
+          if [ -z "$APP_SIGNING_SEED" ]; then
+            echo "::notice::Nėra APP_SIGNING_SEED – tik patikrinama, ar programėlė susikompiliuoja (be leidimo)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            python -m pip install --quiet cryptography
+            python android/signing/make_key.py android/app/release.p12
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Patikrinti kodą (be rakto)
+        if: steps.key.outputs.ok != 'true'
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+
+      - name: Sukurti APK
+        if: steps.key.outputs.ok == 'true'
+        working-directory: android
+        run: gradle --no-daemon assembleRelease
+
+      - name: Surinkti failus
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/penki/release/app-penki-release.apk out/uzduotys-5-klase.apk
+          cp android/app/build/outputs/apk/trys/release/app-trys-release.apk out/uzduotys-3-klase.apk
+          ls -l out
+
+      - uses: softprops/action-gh-release@v2
+        if: steps.key.outputs.ok == 'true'
+        with:
+          tag_name: programele-${{ github.run_number }}
+          name: Programėlė ${{ github.run_number }}
+          body: Užduočių programėlė Android telefonui (5 ir 3 klasei). Užduotys atsinaujina pačios – programėlę perinstaliuoti reikia retai.
+          make_latest: "true"
+          files: out/*.apk
