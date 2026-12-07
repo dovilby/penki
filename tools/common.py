@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=37">
+<link rel="stylesheet" href="../assets/engine.css?v=38">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=37"></script>
+<script src="../assets/site.js?v=38"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=37"></script>
+<script src="../assets/core.js?v=38"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=37"></script>
+<script src="../assets/engine.js?v=38"></script>
 </body>
 </html>
 """
@@ -43,6 +43,7 @@ def MATCH(q,p,w="",alt=None): return dict(k="match",q=q,p=p,w=w,**({"alt":alt} i
 def ORDER(q,items,w="",alt=None): return dict(k="order",q=q,items=items,w=w,**({"alt":alt} if alt else {}))
 def SORT(q,g,items,w="",alt=None): return dict(k="sort",q=q,g=g,items=items,w=w,**({"alt":alt} if alt else {}))
 def OPEN(q,m): return dict(k="open",q=q,m=m)
+def CONJ(q,cj,w="",alt=None): return dict(k="cj",q=q,cj=cj,w=w,**({"alt":alt} if alt else {}))
 def TAP(q,s,wrong,fix,w="",alt=None):
     toks=s.split(" ")
     idx=wrong if isinstance(wrong,int) else [t.strip(".,!?:;„“") for t in toks].index(wrong)
