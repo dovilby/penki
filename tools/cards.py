@@ -20,6 +20,8 @@ BADGE = {
     "mat5-trupmenos": {"sudetis": "Sudėties ir atimties meistras", "misrieji": "Mišriųjų skaičių žinovas", "daugyba": "Daugybos meistras",
                        "desniai": "Dėsnių žinovas", "pagrindai": "Trupmenų pagrindų žinovas"},
     "en5-nicholas-v2": {"zodziai": "Žodžių žinovas", "past": "Past Simple meistras", "tekstas": "Didžiųjų raidžių žinovas"},
+    "en5-unit1": {"present": "Klausimų meistras", "plural": "Daugiskaitos žinovas", "prep": "Prielinksnių žinovas", "people": "Išvaizdos aprašytojas", "profile": "Apie save – angliškai"},
+    "tikyba5-ii": {"abraomas": "Pasiaukojimo žinovas", "moze": "Mozės kelio žinovas", "evangelijos": "Evangelijų žinovas", "misios": "Mišių eigos žinovas"},
     "lt3-esamasis": {"esamasis": "Dabarties žinovas", "asmenys": "Asmenų meistras", "galunes": "Galūnių meistras", "dabar": "Laiko keitėjas"},
     "mat3-reiskiniai": {"reisk": "Reiškinių žinovas", "demuo": "Dėmenų detektyvas", "turinys": "Atimties detektyvas",
                         "daug": "Daugybos ir dalybos žinovas", "uzd": "Uždavinių sprendėjas"},
