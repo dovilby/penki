@@ -41,7 +41,7 @@ def hist(s):
         c.append(["Kada valdė " + v + "?", y])
     c += [["Kas buvo vienintelis vainikuotas (karūnuotas) Lietuvos karalius?", "Mindaugas"],
           ["Mindaugo žmona", "Morta"],
-          ["Gedimino sūnūs", "Algirdas ir Kęstutis"],
+          ["Kurie Gedimino sūnūs kartu valdė Lietuvą (vadovėlio p. 55)?", "Algirdas ir Kęstutis"],
           ["Algirdo sūnus", "Jogaila"],
           ["Kęstučio sūnus", "Vytautas Didysis"],
           ["Kuo vienas kitam buvo Jogaila ir Vytautas?", "Pusbroliai"],
@@ -87,7 +87,7 @@ def lt(s):
         c.append(["Kokia skardžiojo priebalsio " + a + " dusli pora?", b])
     c += [["Kurie priebalsiai neturi poros?", "Pusbalsiai v, j, l, m, n, r (jie tariami skardžiai) ir f."],
           ["Kas yra supanašėjimas?", "Prieš duslųjį tariame dusliai (dirbti → [dirpti]), prieš skardųjį b, d, g, z, ž – skardžiai (lipdavo → [libdavo]). Žodžio gale g, d, ž tariame dusliai: daug [dauk], už [uš]. Prieš l, m, n, r, v, j tarimas nesikeičia."],
-          ["Kas yra susiliejimas?", "Du vienodi priebalsiai tariami kaip vienas, bet rašome abu: perrašyti, užžėlė, iššovė, pusseserė."],
+          ["Kas yra susiliejimas?", "Susidūrus priebalsiams s, š, z, ž, tariamas tik antrasis, bet rašome abu: užsienis [usienis], išseko [iseko]. Du vienodi priebalsiai tariami kaip vienas, bet rašome abu: perrašyti, užžėlė, iššovė, pusseserė."],
           ["Prieš kurias raides rašome minkštumo ženklą i?", "Prieš a, ą, u, ū, ų, o: siūlas."],
           ["Ar po j rašome minkštumo ženklą i?", "Ne: joja."],
           ["Ar žodžio pradžioje prieš ie rašome j?", "Ne: ieva. Išimtis: jie, jiems ir kai kurie tikriniai daiktavardžiai bei iš jų padaryti žodžiai (Jieznas, jieznietis)."],
@@ -177,7 +177,22 @@ def gm5(s):
           ["Kas yra viena pagrindinių kambarinių augalų žūties priežasčių?", "Perlaistymas."]]
     return c
 
-MAKERS = {"gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+def en1(s):
+    c = []
+    for pre in ("Būdvardžiai su prielinksniais", "Išvaizda", "Asmeninis aprašas"):
+        c += [[a, b] for a, b in _tb(s, pre)]
+    return c
+
+def tik(s):
+    c = [[a, b] for a, b in _tb(s, "Svarbiausios sąvokos")]
+    c += [["Abraomo ir Saros sūnus", "Izaokas"], ["Kas paaukotas vietoje Izaoko?", "avinas, įstrigęs erškėčių krūme"],
+          ["Kur Mozė gimė?", "Egipte"], ["Kur Viešpats apreiškė Mozei savo vardą?", "ant Horebo kalno"],
+          ["Ant kurio kalno Mozė gavo Dešimt įsakymų?", "ant Sinajaus kalno"], ["Pažadėtoji žemė", "Kanaanas"],
+          ["Keturi evangelistai", "Matas, Morkus, Lukas, Jonas"], ["IHS", "Iesus Hominum Salvator – Jėzus, žmonių Gelbėtojas"],
+          ["„Aš esu gyvoji duona, nužengusi iš dangaus“", "Jn 6, 51"], ["Iš ko mokiniai atpažino prisikėlusį Jėzų?", "iš duonos laužymo (Lk 24, 13–35)"]]
+    return c
+
+MAKERS = {"en5-unit1": en1, "tikyba5-ii": tik, "gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
 SUM = {
     "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
