@@ -26,7 +26,8 @@ for(const f of FILES){
   if(q.alt)chk(q.alt,where+"/alt",true);
  };
  D.topics.forEach(t=>{out+="\n-- "+t.n+"\n";t.q.forEach((q,i)=>{chk(q,f+":"+t.id+":"+(i+1));out+=(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="   panaši: "+fmt(q.alt)+"\n"});
-   out+="  [Nori sudėtingiau?]\n";(t.h||[]).forEach((q,i)=>{chk(q,f+":"+t.id+":h"+(i+1),false,true);out+="  H"+(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="     panaši: "+fmt(q.alt)+"\n"})});
+   out+="  [Nori sudėtingiau?]\n";(t.h||[]).forEach((q,i)=>{chk(q,f+":"+t.id+":h"+(i+1),false,true);out+="  H"+(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="     panaši: "+fmt(q.alt)+"\n"});
+   if(t.kh&&t.kh.length){out+="  [Sudėtingesnis kontrolinis]\n";t.kh.forEach((q,i)=>{if(!["ch","tf","in","fr","mp","match","order","sort","tap","line"].includes(q.k||"ch"))err(f+":"+t.id+":kh"+(i+1),"kh kind");chk(q,f+":"+t.id+":kh"+(i+1));if(q.alt&&(q.alt.k||"ch")!==(q.k||"ch"))err(f+":"+t.id+":kh"+(i+1),"alt kind");out+="  K"+(i+1)+". "+fmt(q)+"\n";if(q.alt)out+="     panaši: "+fmt(q.alt)+"\n"})}});
  out+="\n-- Atmintinė\n"+D.memo.map(m=>m.h+": "+(m.tb?m.tb.map(r=>r.join(" | ")).join(" / "):"")+" "+(m.li||[]).join(" / ")).join("\n").replace(/<[^>]+>/g,"")+"\n";
  const A=JSON.parse(fs.readFileSync("./build/out_"+f.split("/").slice(1).join("/")+".answers.json","utf8"));D.topics.forEach(t=>{if(t.ref&&t.ref.m!=null&&!D.memo[t.ref.m])err(t.id,"bad topic ref")});
  out+="\n-- Ant lapo\n"+D.paper.map((p,i)=>(i+1)+". "+p.t+": "+p.d.replace(/<[^>]+>/g," ")+" || ATS.: "+A.answers[i][1].replace(/<[^>]+>/g," ")).join("\n")+"\n";
