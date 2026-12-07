@@ -13,7 +13,7 @@ OPEN = {
 "Kodėl žodį „pusseserė“ rašome su dviem s?":
  ("Iš kokių dalių sudarytas žodis?", ["Tai susiliejimas: pus(ė) + seserė","Tariame vieną s, bet rašome abu"]),
 "Kada rašome j, nors girdime i? Pateik pavyzdį.":
- ("Prisimink trumpąjį vietininką: pievoje → ...", ["Sutrumpinto vietininko gale","Yra pavyzdys (pievoj, kėdėj)"]),
+ ("Prisimink sutrumpintą vietininką: pievoje → ...", ["Sutrumpinto vietininko gale","Yra pavyzdys (pievoj, kėdėj)"]),
 "Kodėl „joja“ rašome be minkštumo ženklo, o „važiuoja“ – su juo?":
  ("Ar priebalsis j visada minkštas?", ["Po j minkštumo ženklo nerašome, nes j visada minkštas","Važiuoja: ž prieš uo minkštas, todėl rašome i"]),
 "Kodėl žodyje „paima“ nėra dvibalsio, o žodyje „laimė“ yra?":
