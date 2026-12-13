@@ -1,5 +1,9 @@
 """Atvirų klausimų užuominos ir svarbiausios mintys (vaikas pažymi, ką parašė)."""
 OPEN = {
+"Ką svarbaus pasakojimu „Kalėdų dovanos“ norėjo pasakyti autorė?":
+ ("Pagalvok: kodėl Kliukliukas taip stengėsi dėl Piliulės?", ["Paminėtas gerumas ar rūpestis draugu","Pasakyta, kad dovana padaryta su meile ar savo rankomis"]),
+"Parašyk trumpą sveikinimą draugui Kalėdų proga: kreipinį, sveikinimą, linkėjimą ir kas sveikina.":
+ ("Pradėk nuo kreipinio su šauktuku, pvz., Brangus Jokūbai!", ["Yra kreipinys su šauktuku","Yra sveikinimas","Yra linkėjimas","Parašyta, kas sveikina"]),
 "Kaip patikrinsi, ar žodyje „rūkas“ rašyti u ar ū? Paaiškink savais žodžiais.":
  ("Kaip tariamas garsas – ilgai ar trumpai? Ar jis kirčiuotas?", ["Aiškiai ištariu žodį (rū-kas)","Garsas kirčiuotas ir ilgas","Todėl rašau ū"]),
 "Sugalvok sakinį, kuriame būtų žodžiai „lyja“ ir „lijo“. Paaiškink, kodėl jie rašomi skirtingai.":

@@ -22,10 +22,11 @@ BADGE = {
                        "rtrup": "Mišriųjų skaičių pagrindų žinovas", "rprast": "Prastinimo meistras", "rlyg": "Palyginimo meistras"},
     "en5-nicholas-v2": {"zodziai": "Žodžių žinovas", "past": "Past Simple meistras", "tekstas": "Didžiųjų raidžių žinovas"},
     "en5-unit1": {"affirm": "Galūnių -s ir 's žinovas", "present": "Klausimų meistras", "plural": "Daugiskaitos žinovas", "prep": "Prielinksnių žinovas", "people": "Išvaizdos aprašytojas", "profile": "Apie save – angliškai"},
+    "en3-starter": {"seima": "Šeimos žodžių žinovas", "skaiciai": "Skaičių ir spalvų žinovas", "daiktai": "This ir these meistras", "klase": "Abėcėlės žinovas", "jausmai": "Jausmų žinovas", "gebejimai": "Can ir a / an meistras"},
     "lt5-skiemuo": {"skiemuo": "Skiemenų žinovas", "kelimas": "Kėlimo meistras", "ilgi": "Ilgųjų ir trumpųjų žinovas", "kirtis": "Kirčio žinovas", "zenklai": "Kirčio ženklų žinovas", "etiketas": "Mandagaus pokalbio meistras"},
     "gm5-organizmas": {"organizmas": "Organų sistemų žinovas", "medziagos": "Maisto medžiagų žinovas", "mityba": "Sveikos mitybos žinovas", "dienotvarke": "Dienotvarkės meistras", "virskinimas": "Virškinimo kelio žinovas", "kvepavimas": "Kvėpavimo žinovas", "sirdis": "Širdies draugas", "aplinka": "Švaros sergėtojas"},
     "tikyba5-ii": {"abraomas": "Pasiaukojimo žinovas", "moze": "Mozės kelio žinovas", "evangelijos": "Evangelijų žinovas", "misios": "Mišių eigos žinovas"},
-    "lt3-esamasis": {"esamasis": "Dabarties žinovas", "asmenys": "Asmenų meistras", "galunes": "Galūnių meistras", "dabar": "Laiko keitėjas"},
+    "lt3-esamasis": {"esamasis": "Dabarties žinovas", "asmenys": "Asmenų meistras", "galunes": "Galūnių meistras", "dabar": "Laiko keitėjas", "skaitymas": "Atidus skaitytojas", "sveikinimai": "Sveikinimų meistras"},
     "mat3-reiskiniai": {"reisk": "Reiškinių žinovas", "demuo": "Dėmenų detektyvas", "turinys": "Atimties detektyvas",
                         "daug": "Daugybos ir dalybos žinovas", "uzd": "Uždavinių sprendėjas"},
 }
@@ -199,6 +200,17 @@ def tik(s):
           ["„Aš esu gyvoji duona, nužengusi iš dangaus“", "Jn 6, 51"], ["Iš ko mokiniai atpažino prisikėlusį Jėzų?", "iš duonos laužymo (Lk 24, 13–35)"]]
     return c
 
+def en3(s):
+    c = []
+    for m in s["memo"]:
+        if m.get("tb") and m["tb"][0][0] == "English" and m["tb"][0][1] == "Lietuviškai":
+            for a, b in m["tb"][1:]:
+                c.append([a, b])
+    c += [["This is / That is", "vienas daiktas arti / toli"], ["These are / Those are", "daug daiktų arti / toli"],
+          ["Kada rašome an?", "prieš balsę: an apple, an umbrella"], ["They're = ?", "They are"], ["We're = ?", "We are"],
+          ["Can he ride a bike?", "Yes, he can. / No, he can't."]]
+    return c
+
 def lt2(s):
     return [["Skiemuo", "žodžio dalis, ištariama vienu kartu"],
             ["Skiemens pagrindas (centras)", "balsis, dvibalsis arba dvigarsis (a-kis, duo-na, bal-nas)"],
@@ -232,18 +244,23 @@ def org(s):
           ["Kiek miegoti 11–14 metų paaugliams?", "9–9,5 valandos"],
           ["1 kcal", "1000 cal"],
           ["Kapiliarai", "ploniausios kraujagyslės, pasiekiančios kiekvieną ląstelę"],
+          ["Pulsas", "ritmingas kraujagyslių bangavimas (kaklas, riešas)"],
+          ["Kaip apskaičiuoti pulsą per minutę?", "skaičiuok 30 s ir padaugink iš 2"],
+          ["Širdies dydis", "maždaug kumščio dydžio"],
+          ["Mėlynė", "iš pažeistų kapiliarų išsiliejęs kraujas, prasišviečiantis pro odą"],
           ["Mikrobiologinė tarša", "aplinkos užterštumas pavojingais mikroorganizmais"],
           ["Triukšmas", "daug vienu metu girdimų garsų"]]
     return c
 
-MAKERS = {"en5-unit1": en1, "tikyba5-ii": tik, "gm5-organizmas": org, "lt5-skiemuo": lt2, "gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+MAKERS = {"en5-unit1": en1, "tikyba5-ii": tik, "gm5-organizmas": org, "lt5-skiemuo": lt2, "en3-starter": en3, "gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
 SUM = {
     "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
                      ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
-    "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "gm5-organizmas": None, "lt5-skiemuo": None, "lt3-esamasis": None,
+    "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "gm5-organizmas": None, "lt5-skiemuo": None, "en3-starter": [("Šeima", [0]), ("Skaičiai", [0]), ("Mokyklos", [0]), ("Abėcėlė", [1]), ("Jausmai", [0]), ("Can", [0, 2])],
+    "lt3-esamasis": [("Esamasis", None), ("Kaip keičiasi", None), ("Ką veikiame", [0, 4]), ("Dabar", None), ("Skaitome", [0]), ("Sveikinimai", [0])],
 }
 def summary(subj):
     cfg = SUM.get(subj["key"], None)

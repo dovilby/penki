@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=51">
+<link rel="stylesheet" href="../assets/engine.css?v=52">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=51"></script>
+<script src="../assets/site.js?v=52"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=51"></script>
+<script src="../assets/core.js?v=52"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=51"></script>
+<script src="../assets/engine.js?v=52"></script>
 </body>
 </html>
 """
@@ -139,7 +139,7 @@ def write(path, subj):
     import cards; cards.apply(subj)
     stabilize(subj)
     subj.update(karun(subj))
-    subj["ktn"]={"hist5-iii-v2":28,"lt5-fonetika-v2":30,"mat5-trupmenos":25,"en5-nicholas-v2":25,"gm5-lasteles":30,"mat3-reiskiniai":25,"lt3-esamasis":26,"en5-unit1":25,"tikyba5-ii":20,"gm5-organizmas":25,"lt5-skiemuo":20}.get(subj["key"],20)
+    subj["ktn"]={"hist5-iii-v2":28,"lt5-fonetika-v2":30,"mat5-trupmenos":25,"en5-nicholas-v2":25,"gm5-lasteles":30,"mat3-reiskiniai":25,"lt3-esamasis":26,"en5-unit1":25,"tikyba5-ii":20,"gm5-organizmas":25,"lt5-skiemuo":20,"en3-starter":20}.get(subj["key"],20)
     answers = [(p["t"], p.pop("ans", "")) for p in subj["paper"]]
     os.makedirs(os.path.dirname(path)+"/data", exist_ok=True)
     name=os.path.basename(path).replace(".html","")
@@ -163,7 +163,7 @@ def explain_lists(subj):
         w=t.get("w","")
         if _re2.fullmatch(r"(Pavyzdžiai iš vadovėlio|Vadovėlio) p\. [^.]*(\.)?( \(išnaša\))?\.?",w.strip()) or not w.strip():
             if t.get("k")=="match":
-                t["w"]="; ".join(f"{a} – {b}" for a,b in t["p"])+". "+w
+                t["w"]="; ".join(f"{a} – {b}".rstrip(".") for a,b in t["p"])+". "+w
             elif t.get("k")=="sort":
                 t["w"]=" ".join(f"{g[0].upper()+g[1:]}: "+", ".join(x for x,i in t["items"] if i==gi)+"." for gi,g in enumerate(t["g"]))+" "+w
         if t.get("alt"): one(t["alt"])
