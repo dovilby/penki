@@ -102,6 +102,7 @@ OPEN.update({
  ("Prisimink paukščių požymius: kūno danga, galūnės, kiaušiniai.", ["Kūną dengia plunksnos","Priekinės galūnės – sparnai","Deda kietu lukštu dengtus kiaušinius ir juos peri"]),
 })
 def apply(subj):
+    OPEN.update(subj.pop("openkp",{}))
     n=0
     for t in subj["topics"]:
         for q in t["q"]+t.get("h",[]):

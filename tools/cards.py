@@ -260,6 +260,8 @@ SUM = {
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
     "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "gm5-organizmas": None, "lt5-skiemuo": None, "en3-starter": [("Šeima", [0]), ("Skaičiai", [0]), ("Mokyklos", [0]), ("Abėcėlė", [1]), ("Jausmai", [0]), ("Can", [0, 2])],
+    "vis3-valstybe": [("Vartotojai", [0, 1]), ("Kaina", [0, 1, 2]), ("Gaublys", [0, 2, 3]), ("Lietuvos valstybės", [1, 2, 3]), ("Gediminas", [0, 3]), ("Lietuvos pinigai", [0, 1, 2]), ("Žalgirio", [1, 2])],
+    "gam3-organai": [("Judėjimo", [0, 1, 2]), ("Kvėpavimo", [0, 1, 2]), ("Virškinimo", [0, 1]), ("Širdies", [0, 1, 2]), ("Nervų", [0, 1]), ("Pasakyk", [0, 3])],
     "lt3-esamasis": [("Esamasis", None), ("Kaip keičiasi", None), ("Ką veikiame", [0, 4]), ("Dabar", None), ("Skaitome", [0]), ("Sveikinimai", [0])],
 }
 def summary(subj):
@@ -283,6 +285,8 @@ def apply(subj):
     k = subj["key"]
     if k in MAKERS:
         subj["cards"] = MAKERS[k](subj)
+    elif subj.get("cardlist"):
+        subj["cards"] = subj.pop("cardlist")
     b = BADGE.get(k, {})
     for t in subj["topics"]:
         if t["id"] in b:
