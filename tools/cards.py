@@ -18,9 +18,12 @@ BADGE = {
     "lt5-fonetika-v2": {"balsiai": "Balsių žinovas", "eia": "e ir ia meistras", "priebalsiai": "Priebalsių žinovas",
                         "minksti": "Minkštumo meistras", "dvibalsiai": "Dvibalsių žinovas", "misrieji": "Dvigarsių meistras"},
     "mat5-trupmenos": {"sudetis": "Sudėties ir atimties meistras", "misrieji": "Mišriųjų skaičių žinovas", "daugyba": "Daugybos meistras",
-                       "desniai": "Dėsnių žinovas", "pagrindai": "Trupmenų pagrindų žinovas"},
+                       "desniai": "Dėsnių žinovas", "pagrindai": "Trupmenų pagrindų žinovas",
+                       "rtrup": "Mišriųjų skaičių pagrindų žinovas", "rprast": "Prastinimo meistras", "rlyg": "Palyginimo meistras"},
     "en5-nicholas-v2": {"zodziai": "Žodžių žinovas", "past": "Past Simple meistras", "tekstas": "Didžiųjų raidžių žinovas"},
-    "en5-unit1": {"present": "Klausimų meistras", "plural": "Daugiskaitos žinovas", "prep": "Prielinksnių žinovas", "people": "Išvaizdos aprašytojas", "profile": "Apie save – angliškai"},
+    "en5-unit1": {"affirm": "Galūnių -s ir 's žinovas", "present": "Klausimų meistras", "plural": "Daugiskaitos žinovas", "prep": "Prielinksnių žinovas", "people": "Išvaizdos aprašytojas", "profile": "Apie save – angliškai"},
+    "lt5-skiemuo": {"skiemuo": "Skiemenų žinovas", "kelimas": "Kėlimo meistras", "ilgi": "Ilgųjų ir trumpųjų žinovas", "kirtis": "Kirčio žinovas", "zenklai": "Kirčio ženklų žinovas", "etiketas": "Mandagaus pokalbio meistras"},
+    "gm5-organizmas": {"organizmas": "Organų sistemų žinovas", "medziagos": "Maisto medžiagų žinovas", "mityba": "Sveikos mitybos žinovas", "dienotvarke": "Dienotvarkės meistras", "virskinimas": "Virškinimo kelio žinovas", "kvepavimas": "Kvėpavimo žinovas", "sirdis": "Širdies draugas", "aplinka": "Švaros sergėtojas"},
     "tikyba5-ii": {"abraomas": "Pasiaukojimo žinovas", "moze": "Mozės kelio žinovas", "evangelijos": "Evangelijų žinovas", "misios": "Mišių eigos žinovas"},
     "lt3-esamasis": {"esamasis": "Dabarties žinovas", "asmenys": "Asmenų meistras", "galunes": "Galūnių meistras", "dabar": "Laiko keitėjas"},
     "mat3-reiskiniai": {"reisk": "Reiškinių žinovas", "demuo": "Dėmenų detektyvas", "turinys": "Atimties detektyvas",
@@ -109,6 +112,10 @@ def m5(s):
          ["Kaip netaisyklingąją trupmeną paversti mišriuoju skaičiumi?", "Skaitiklį dalijame iš vardiklio: {37/15} = {2 7/15} (37 dalijant iš 15 gaunama 2 ir liekana 7)."],
          ["Kaip mišrųjį skaičių paversti netaisyklingąja trupmena?", "Sveikoji dalis · vardiklis + skaitiklis: {3 3/8} = {27/8} (3 · 8 + 3 = 27)."],
          ["Kaip suprastinti trupmeną?", "Skaitiklį ir vardiklį dalijame iš to paties skaičiaus: {16/52} = {4/13}."],
+         ["Kas yra trupmenos pertvarkymas?", "Skaitiklio ir vardiklio dauginimas iš to paties skaičiaus (ne nulio): {5/6} = {10/12}."],
+         ["Kuri trupmena vadinama nesuprastinamąja?", "Kai jos skaitiklis ir vardiklis neturi kitų bendrųjų daliklių, išskyrus 1: {2/3}, {11/14}."],
+         ["Kaip palyginti trupmenas su skirtingais vardikliais?", "Subendravardikliname ir lyginame skaitiklius: {3/4} = {9/12} < {10/12} = {5/6}."],
+         ["Kaip palyginti mišriuosius skaičius?", "Pirmiausia lyginame sveikąsias dalis, o jei jos lygios – trupmenines: {5 3/5} > {5 1/2}."],
          ["Kas yra mažiausias bendrasis vardiklis?", "Mažiausias skaičius, kuris dalijasi iš abiejų vardiklių. MBK(4, 6) = 12."],
          ["Kaip sudėti ar atimti trupmenas su skirtingais vardikliais?", "1) Randame mažiausią bendrąjį vardiklį. 2) Subendravardikliname. 3) Sudedame arba atimame skaitiklius. 4) Suprastiname ir išskiriame sveikąją dalį."],
          ["Kaip sudėti mišriuosius skaičius?", "Atskirai sveikąsias dalis ir atskirai trupmenas: {1 1/4} + {2 1/3} = {3 7/12}."],
@@ -192,14 +199,51 @@ def tik(s):
           ["„Aš esu gyvoji duona, nužengusi iš dangaus“", "Jn 6, 51"], ["Iš ko mokiniai atpažino prisikėlusį Jėzų?", "iš duonos laužymo (Lk 24, 13–35)"]]
     return c
 
-MAKERS = {"en5-unit1": en1, "tikyba5-ii": tik, "gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
+def lt2(s):
+    return [["Skiemuo", "žodžio dalis, ištariama vienu kartu"],
+            ["Skiemens pagrindas (centras)", "balsis, dvibalsis arba dvigarsis (a-kis, duo-na, bal-nas)"],
+            ["Kaip keliame žodžius į kitą eilutę?", "skiemenimis: va-sa-ra, ne-tin-ka-mas"],
+            ["Kai susiduria kelios priebalsės…", "paskutinė būtinai keliama į kitą eilutę: gat-vė, ga-tvė"],
+            ["Ko neskaidome keliant?", "dvibalsių, mišriųjų dvigarsių, dz, dž, ch"],
+            ["Trumpųjų skiemenų pagrindas", "trumpieji balsiai (ras-ti, ku-ras)"],
+            ["Ilgųjų skiemenų pagrindas", "ilgieji balsiai, dvibalsiai, mišrieji dvigarsiai (so-das, lai-bas, kal-nas)"],
+            ["Kirtis", "vieno žodžio skiemens pabrėžimas"],
+            ["Kiek kirčiuotų skiemenų žodyje?", "tik vienas"],
+            ["Kirčio ženklai", "kairinis (`), dešininis (´), riestinis (˜)"],
+            ["Dešininis kirčio ženklas", "tariama staigiai išsižiojant; tvirčiau – dvigarsio pradžia (láukia)"],
+            ["Riestinis kirčio ženklas", "tęsiama tariant; tvirčiau – dvigarsio galas (laũkas)"],
+            ["kàsa ir kasà", "kasa duobę ir plaukų pynė"],
+            ["Etiketas", "elgesio taisyklės ir formos; viešoji laikysena, manieros"],
+            ["Mokėti klausytis", "nepertraukti, sutelkti dėmesį, neužsiimti pašaline veikla"],
+            ["Diskusija", "viešas kokio nors dalyko svarstymas, aptarimas"]]
+
+def org(s):
+    c = []
+    for m in s["memo"]:
+        if m.get("tb"):
+            for r in m["tb"][1:]:
+                c.append(["Kam reikia: " + r[0].lower() + "?", r[1][0].upper() + r[1][1:] + "."])
+    c += [["Organizmo sandaros lygmenys", "ląstelė → audinys → organas → organų sistema → organizmas"],
+          ["Maisto kelias", "burna → stemplė → skrandis → plonoji žarna → storoji žarna"],
+          ["Oro kelias", "nosis → trachėja → bronchai → plaučiai"],
+          ["Ilgiausia virškinimo kelio dalis", "plonoji žarna (600 cm)"],
+          ["Kas reguliuoja kitų sistemų veiklą?", "nervų sistema"],
+          ["Kas yra dienotvarkė?", "iš anksto suplanuotas dienos laikas ir veikla"],
+          ["Kiek miegoti 11–14 metų paaugliams?", "9–9,5 valandos"],
+          ["1 kcal", "1000 cal"],
+          ["Kapiliarai", "ploniausios kraujagyslės, pasiekiančios kiekvieną ląstelę"],
+          ["Mikrobiologinė tarša", "aplinkos užterštumas pavojingais mikroorganizmais"],
+          ["Triukšmas", "daug vienu metu girdimų garsų"]]
+    return c
+
+MAKERS = {"en5-unit1": en1, "tikyba5-ii": tik, "gm5-organizmas": org, "lt5-skiemuo": lt2, "gm5-lasteles": gm5, "lt3-esamasis": lt3, "hist5-iii-v2": hist, "en5-nicholas-v2": en, "lt5-fonetika-v2": lt, "mat5-trupmenos": m5, "mat3-reiskiniai": m3}
 
 SUM = {
     "hist5-iii-v2": [("Svarbiausios datos", None), ("Valdovai ir asmenybės", None), ("Giminės medis", None), ("Valdymo metai", 6),
                      ("Sąvokos", 9), ("Simboliai", None), ("Priežastis ir pasekmė", [0, 1]), ("Žemėlapis", [0, 1, 2, 3, 4, 6])],
     "lt5-fonetika-v2": [("1.", None), ("2.", None), ("3.", None), ("4.", None), ("5.", None), ("6.", None), ("Kaip pasitikrinti", None)],
     "mat5-trupmenos": [("Trupmenų pagrindai", None), ("Trupmenų sudėtis", None), ("Mišriųjų", None), ("Daugyba", None), ("Veiksmų dėsniai", None)],
-    "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "lt3-esamasis": None,
+    "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "gm5-organizmas": None, "lt5-skiemuo": None, "lt3-esamasis": None,
 }
 def summary(subj):
     cfg = SUM.get(subj["key"], None)

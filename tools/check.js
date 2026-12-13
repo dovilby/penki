@@ -1,7 +1,7 @@
 const fs=require("fs");
 const norm=(s,cs)=>{s=String(s).replace(/[„“”"'.,!?;:()–—-]/g," ").replace(/\s+/g," ").trim();return cs?s:s.toLowerCase()};
 let bad=0;const err=(...a)=>{bad++;console.log("ERR",...a)};
-const FILES=["site/5-klase/fonetika","site/5-klase/anglu","site/5-klase/anglu1","site/5-klase/tikyba","site/5-klase/istorija","site/5-klase/matematika","site/5-klase/gamta","site3/3-klase/matematika","site3/3-klase/lietuviu"];
+const FILES=["site/5-klase/fonetika","site/5-klase/anglu","site/5-klase/anglu1","site/5-klase/tikyba","site/5-klase/istorija","site/5-klase/matematika","site/5-klase/gamta","site/5-klase/organizmas","site/5-klase/skiemuo","site3/3-klase/matematika","site3/3-klase/lietuviu"];
 let out="";
 const fmt0=q=>{const k=q.k||"ch";if(k==="cj")return "IŠASMENUOK: "+q.q+" => "+q.cj.map(r=>r[0]+" "+r[1].join("/")).join(", ")+" ~ "+q.w;if(k==="mp")return "ŽEMĖLAPIS: "+q.q+" => taškas "+q.a+" ~ "+q.w;if(k==="ch")return (q.s||q.q)+" ["+q.o.join(" | ")+"] => "+q.a+" ~ "+q.w;if(k==="tf")return "TAIP/NE: "+q.q+" => "+(q.a?"taip":"ne")+" ~ "+q.w;if(k==="in")return "ĮRAŠYK: "+q.q+" => "+q.a[0]+" ~ "+q.w;if(k==="match")return "SUJUNK: "+q.q+" "+q.p.map(p=>p.join(" → ")).join("; ");if(k==="order")return "TVARKA: "+q.q+" "+q.items.join(" > ")+" ~ "+q.w;if(k==="sort")return "RŪŠIUOK: "+q.q+" ["+q.g+"] "+q.items.map(x=>x[0]+" = "+q.g[x[1]]).join(", ")+" ~ "+q.w;if(k==="tap")return "RASK KLAIDĄ: "+q.q+" "+q.t.join(" ")+" => klaida: "+q.t[q.a]+" → "+q.fix+" ~ "+q.w;if(k==="fr")return "APSKAIČIUOK: "+q.q+" => "+q.a.join(" ")+(q.u?" "+q.u:"")+" ~ "+q.w;if(k==="line")return "LAIKO JUOSTA: "+q.q+" "+q.items.map(x=>x[1]+" "+x[0]).join("; ");if(k==="cross")return "KRYŽIAŽODIS: "+q.rows.map(r=>r.c+" = "+r.a).join("; ")+" | raktažodis "+q.kw;return "SAVAIS ŽODŽIAIS: "+q.q+" :: pavyzdys: "+q.m};
 const fmt=q=>fmt0(q)+(q.hint?" [UŽUOMINA: "+q.hint+"]":"")+(q.fig?" [PAVEIKSLĖLIS: "+JSON.stringify(q.fig)+"]":"");
@@ -12,7 +12,7 @@ for(const f of FILES){
   if(k==="ch"){if(!q.o.includes(q.a))err(where,"ans not in opts");if(new Set(q.o).size!==q.o.length)err(where,"dup opts");if(q.s&&q.s.split("_").length!==2)err(where,"gap count",q.s)}
   if(k==="in"){const ok=q.a.some(a=>q.has?norm(q.a[0],q.cs).includes(norm(a,q.cs)):norm(q.a[0],q.cs)===norm(a,q.cs));if(!ok)err(where,"a0 fails")}
   if(k==="tf"&&typeof q.a!=="boolean")err(where,"tf");
-  if(k==="fr"){const[w,n,d]=q.a;if(!(Number.isInteger(w)&&Number.isInteger(n)&&d>0&&n<d))err(where,"fr form");const g=(a,b)=>b?g(b,a%b):a;if(n&&g(n,d)!==1)err(where,"fr not simplified")}
+  if(k==="fr"&&q.form==="exact"){const[w,n,d]=q.a;if(!(Number.isInteger(w)&&Number.isInteger(n)&&d>0&&w===0&&n>0))err(where,"fr exact form")}else if(k==="fr"){const[w,n,d]=q.a;if(!(Number.isInteger(w)&&Number.isInteger(n)&&d>0&&n<d))err(where,"fr form");const g=(a,b)=>b?g(b,a%b):a;if(n&&g(n,d)!==1)err(where,"fr not simplified")}
   if(k==="line"&&new Set(q.items.map(x=>x[1])).size!==q.items.length)err(where,"line dup years");
   if(q.ref&&q.ref.m!=null&&!D.memo[q.ref.m])err(where,"bad ref");
   if(k==="sort"){if(q.items.some(x=>x[1]>=q.g.length))err(where,"sort idx");if(new Set(q.items.map(x=>x[0])).size!==q.items.length)err(where,"sort dup")}
