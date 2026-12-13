@@ -9,7 +9,7 @@ SHELL = """<!DOCTYPE html>
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
-<link rel="stylesheet" href="../assets/engine.css?v=50">
+<link rel="stylesheet" href="../assets/engine.css?v=51">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="icon" href="../assets/favicon-32.png">
@@ -19,12 +19,12 @@ SHELL = """<!DOCTYPE html>
 <header class="top" id="hd"></header>
 <nav class="nav" id="nav"></nav>
 <main id="app"></main>
-<script src="../assets/site.js?v=50"></script>
+<script src="../assets/site.js?v=51"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/core.js?v=50"></script>
+<script src="../assets/core.js?v=51"></script>
 <script src="data/{name}.js?v={ver}"></script>
 <script>window.SUBJ=window.SUBJS["{key}"];</script>
-<script src="../assets/engine.js?v=50"></script>
+<script src="../assets/engine.js?v=51"></script>
 </body>
 </html>
 """
@@ -155,3 +155,17 @@ def write(path, subj):
     open(path, "w", encoding="utf-8").write(html)
     n = sum(len(t["q"]) for t in subj["topics"])
     print(path, "tasks:", n, "paper:", len(subj["paper"]))
+
+import re as _re2
+def explain_lists(subj):
+    """Jei sujungimo ar rūšiavimo užduoties paaiškinime tik puslapis – pridedamas teisingas atsakymas."""
+    def one(t):
+        w=t.get("w","")
+        if _re2.fullmatch(r"(Pavyzdžiai iš vadovėlio|Vadovėlio) p\. [^.]*(\.)?( \(išnaša\))?\.?",w.strip()) or not w.strip():
+            if t.get("k")=="match":
+                t["w"]="; ".join(f"{a} – {b}" for a,b in t["p"])+". "+w
+            elif t.get("k")=="sort":
+                t["w"]=" ".join(f"{g[0].upper()+g[1:]}: "+", ".join(x for x,i in t["items"] if i==gi)+"." for gi,g in enumerate(t["g"]))+" "+w
+        if t.get("alt"): one(t["alt"])
+    for tp in subj["topics"]:
+        for t in tp["q"]+tp.get("h",[]): one(t)

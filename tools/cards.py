@@ -222,7 +222,7 @@ def org(s):
     for m in s["memo"]:
         if m.get("tb"):
             for r in m["tb"][1:]:
-                c.append(["Kam reikia: " + r[0].lower() + "?", r[1][0].upper() + r[1][1:] + "."])
+                c.append([r[0] + " – kam reikia?", r[1][0].upper() + r[1][1:] + "."])
     c += [["Organizmo sandaros lygmenys", "ląstelė → audinys → organas → organų sistema → organizmas"],
           ["Maisto kelias", "burna → stemplė → skrandis → plonoji žarna → storoji žarna"],
           ["Oro kelias", "nosis → trachėja → bronchai → plaučiai"],
