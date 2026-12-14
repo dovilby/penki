@@ -262,6 +262,8 @@ SUM = {
     "en5-nicholas-v2": [("Tekstas", None), ("Žodžiai", None), ("Past Simple – taisyklingi", None), ("Past Simple – netaisyklingi", None), ("Didžiosios", None)], "mat3-reiskiniai": None, "gm5-lasteles": None, "gm5-organizmas": None, "lt5-skiemuo": None, "en3-starter": [("Šeima", [0]), ("Skaičiai", [0]), ("Mokyklos", [0]), ("Abėcėlė", [1]), ("Jausmai", [0]), ("Can", [0, 2])],
     "vis3-valstybe": [("Vartotojai", [0, 1]), ("Kaina", [0, 1, 2]), ("Gaublys", [0, 2, 3]), ("Lietuvos valstybės", [1, 2, 3]), ("Gediminas", [0, 3]), ("Lietuvos pinigai", [0, 1, 2]), ("Žalgirio", [1, 2])],
     "gam3-organai": [("Judėjimo", [0, 1, 2]), ("Kvėpavimo", [0, 1, 2]), ("Virškinimo", [0, 1]), ("Širdies", [0, 1, 2]), ("Nervų", [0, 1]), ("Pasakyk", [0, 3])],
+    "mat3-kartojimas": [("Skaičiai ir veiksmai", [0, 2]), ("Dalys", [0, 2]), ("Skaičiai iki 10", [0, 1]), ("Apvalinimas", [0, 1]), ("Sudėtis ir atimtis", [0, 1]), ("Geometrija", [0, 1, 2, 3]), ("Ilgio ir laiko matai", [0, 1])],
+    "vis3-laisve": [("ATR", [0, 2, 3]), ("Vasario", None), ("Laisvės", [0, 1, 2]), ("Valstybė", None), ("Valstybės simboliai", [0, 1, 2]), ("Tauta", None), ("Knygnešiai", [0, 1, 2])],
     "lt3-esamasis": [("Esamasis", None), ("Kaip keičiasi", None), ("Ką veikiame", [0, 4]), ("Dabar", None), ("Skaitome", [0]), ("Sveikinimai", [0])],
 }
 def summary(subj):
